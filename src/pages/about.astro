@@ -1,0 +1,58 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="About"
+	description="About Hrishikesh Kamble, a physicist, researcher, and poet."
+>
+	<PageIntro
+		eyebrow="About"
+		title="A practice between observation and expression."
+		lede="Hrishikesh Kamble is a physicist, researcher, and poet. This page will grow into a verified account of his background, work, and interests."
+	/>
+
+	<section class="section-block shell" aria-labelledby="biography-title">
+		<div class="content-grid">
+			<div class="reading-panel prose">
+				<p class="eyebrow">Biography</p>
+				<h2 id="biography-title" class="sr-only">Biography</h2>
+				<p class="placeholder">[Short biographical note forthcoming.]</p>
+				<p>
+					Education, appointments, affiliations, and other factual details will be added
+					here once they have been confirmed.
+				</p>
+			</div>
+
+			<dl class="facts-list" aria-label="Profile details">
+				<div class="fact-row">
+					<dt>Practice</dt>
+					<dd>Physics, research, poetry</dd>
+				</div>
+				<div class="fact-row">
+					<dt>Affiliation</dt>
+					<dd class="placeholder">[To be added]</dd>
+				</div>
+				<div class="fact-row">
+					<dt>Location</dt>
+					<dd class="placeholder">[To be added]</dd>
+				</div>
+				<div class="fact-row">
+					<dt>Curriculum vitae</dt>
+					<dd class="placeholder">[Link forthcoming]</dd>
+				</div>
+			</dl>
+		</div>
+	</section>
+
+	<section class="approach-band" aria-labelledby="approach-title">
+		<div class="approach-band__inner shell">
+			<p class="eyebrow">Approach</p>
+			<blockquote id="approach-title">
+				Research and poetry are treated here as related disciplines of attention: one
+				insists on measurable evidence; the other, on the exact weight of experience.
+			</blockquote>
+		</div>
+	</section>
+</Layout>

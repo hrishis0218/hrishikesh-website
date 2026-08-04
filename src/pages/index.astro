@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const configuredBase = import.meta.env.BASE_URL;
+const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
+const route = (path: string) => `${base}${path}`;
+
+const pathways = [
+	{
+		number: '01',
+		title: 'About',
+		description: 'A brief introduction to a practice shaped by observation and expression.',
+		path: 'about/',
+	},
+	{
+		number: '02',
+		title: 'Research',
+		description: 'Scientific questions, working methods, and a verified record of research.',
+		path: 'research/',
+	},
+	{
+		number: '03',
+		title: 'Poetry',
+		description: 'A quiet reading space for poems and poetic practice.',
+		path: 'poetry/',
+	},
+	{
+		number: '04',
+		title: 'Contact',
+		description: 'A place for research, literary, and general correspondence.',
+		path: 'contact/',
+	},
+];
+---
+
+<Layout description="Hrishikesh Kamble is a physicist, researcher, and poet exploring matter through experiments and human experience through language.">
+	<section class="home-hero shell" aria-labelledby="home-title">
+		<div>
+			<div class="home-hero__identity">
+				<p>Physicist <span aria-hidden="true">·</span> Researcher <span aria-hidden="true">·</span> Poet</p>
+			</div>
+			<h1 id="home-title">Hrishikesh Kamble</h1>
+			<blockquote>
+				“I study matter through experiments and human experience through language.”
+			</blockquote>
+		</div>
+
+		<div class="field-diagram" aria-hidden="true">
+			<div class="field-diagram__orbit"></div>
+			<div class="field-diagram__core"></div>
+			<span class="field-diagram__label field-diagram__label--matter">Matter</span>
+			<span class="field-diagram__label field-diagram__label--language">Language</span>
+		</div>
+	</section>
+
+	<section class="home-statement" aria-labelledby="statement-title">
+		<div class="home-statement__inner shell">
+			<p class="eyebrow">Two modes of attention</p>
+			<div class="home-statement__copy">
+				<h2 id="statement-title">Precision is not only a scientific value.</h2>
+				<p>
+					Research asks what can be measured. Poetry asks what can be named. This website
+					brings both practices into one evolving record, without confusing the different
+					kinds of truth each one seeks.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section-block shell" aria-labelledby="explore-title">
+		<div class="section-heading">
+			<p class="eyebrow">Explore</p>
+			<h2 id="explore-title">Four ways into the work.</h2>
+		</div>
+
+		<div class="pathways">
+			{
+				pathways.map((item) => (
+					<a class="pathway" href={route(item.path)}>
+						<span class="pathway__number">{item.number}</span>
+						<h3>{item.title}</h3>
+						<p>{item.description}</p>
+						<span class="pathway__arrow" aria-hidden="true">→</span>
+					</a>
+				))
+			}
+		</div>
+	</section>
+</Layout>
