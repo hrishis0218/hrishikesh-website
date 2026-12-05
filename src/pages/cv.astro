@@ -1,0 +1,170 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const profiles = [
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/hrishikesh-kamble-6966ab182/' },
+	{ label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Hrishikesh-Kamble' },
+	{ label: 'Google Scholar', href: 'https://scholar.google.hr/citations?user=2JO0JLcAAAAJ&hl=en' },
+	{ label: 'ORCID', href: 'https://orcid.org/0009-0007-4093-9548' },
+];
+---
+<Layout title="Academic CV" description="Academic curriculum vitae of Hrishikesh Kamble, experimental physicist working on optical thin films and infrared photonics.">
+	<div class="cv-page shell">
+		<div class="cv-toolbar">
+			<a href={base + 'physics/'}>← Back to Research</a>
+			<button type="button" class="cv-print-button" data-print-cv>Print / Save as PDF <span aria-hidden="true">↓</span></button>
+		</div>
+		<article class="cv-document">
+			<header class="cv-document__header">
+				<div>
+					<p class="cv-document__eyebrow">CURRICULUM VITAE</p>
+					<h1>Hrishikesh Kamble</h1>
+					<p class="cv-document__role">Research Assistant · Optical thin films, spectroscopy and infrared photonics</p>
+				</div>
+				<div class="cv-document__contact">
+					<a href="mailto:hrishikesh.kamble@irb.hr">hrishikesh.kamble@irb.hr</a>
+					<span>Zagreb, Croatia</span>
+					<div class="cv-document__profiles">
+						{profiles.map((profile) => <a href={profile.href} target="_blank" rel="noreferrer">{profile.label}</a>)}
+					</div>
+				</div>
+			</header>
+
+			<section class="cv-section">
+				<h2>Profile summary</h2>
+				<p>Experimental physicist and PhD candidate at the University of Zagreb (thesis submitted), conducting research at the Ruđer Bošković Institute on the optical properties of metal–dielectric thin films. Experienced in spectroscopic ellipsometry, FTIR and Raman spectroscopy, SEM characterisation, and optical characterization. Research focuses on relationships between film morphology, structural modifications and infrared optical properties under thermal and electric-field treatments. Interested in applying these skills to photonics, nanostructured materials and optical materials research.</p>
+			</section>
+
+			<section class="cv-section">
+				<h2>Research experience</h2>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>Oct 2022 – present</strong><span>Zagreb, Croatia</span></div>
+					<div>
+						<h3>Research Assistant</h3>
+						<p class="cv-entry__org">Ruđer Bošković Institute</p>
+						<ul>
+							<li>Investigate thermal and electric-field-induced changes in the morphology and infrared optical properties of Ag/dielectric thin-film systems.</li>
+							<li>Perform spectroscopic ellipsometry and develop WVASE32 optical models to determine complex refractive indices, film thicknesses and graded refractive-index profiles.</li>
+							<li>Combine FTIR, Raman, SEM and SIMS results to examine structural modifications, metal redistribution and their influence on optical behaviour.</li>
+							<li>Studied thermal annealing of Ag/TiO₂ films and its influence on infrared optical losses, resulting in a first-author publication in <em>Optical Materials</em> (2025).</li>
+							<li>Investigate electric-field-assisted modification of metal–dielectric films to tune infrared optical losses.</li>
+							<li>Project: Metal Composites for Ultra-Thin Infrared Coatings (METACUC).</li>
+						</ul>
+					</div>
+				</div>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>Sep – Nov 2024</strong><span>Bordeaux, France</span></div>
+					<div>
+						<h3>Visiting Researcher</h3>
+						<p class="cv-entry__org">Institut des Sciences Moléculaires, University of Bordeaux</p>
+						<ul>
+							<li>Conducted Raman and FTIR measurements and spectral analysis of dielectric and metal–dielectric thin films.</li>
+							<li>Investigated vibrational bands associated with structural changes, electric-field treatments and Ag redistribution in oxide films.</li>
+							<li>Research stay supported by HRZZ mobility funding (MOBDOK-2023-1623). Host: Dr Marc Dussauze.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="cv-section">
+				<h2>Education</h2>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>2022 – present</strong><span>Zagreb, Croatia</span></div>
+					<div><h3>Ph.D. in Physics</h3><p class="cv-entry__org">University of Zagreb, Faculty of Science</p><p>Thesis: <em>Assisted solid-state ion exchange for nanostructuring metal layers with optical losses in infrared range.</em> Thesis submitted; defence expected February–March 2027. Supervisor: Dr Vesna Janicki.</p></div>
+				</div>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>2017 – 2019</strong><span>Mumbai, India</span></div>
+					<div><h3>M.Sc. in Physics</h3><p class="cv-entry__org">Ramnarain Ruia Autonomous College, University of Mumbai</p><p>CGPA: 9.04 / 10.00 · Silver Medallist. Mentor: Prof. Dr Nana Pradhan.</p></div>
+				</div>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>2014 – 2017</strong><span>Mumbai, India</span></div>
+					<div><h3>B.Sc. in Physics</h3><p class="cv-entry__org">Ramnarain Ruia Autonomous College, University of Mumbai</p><p>CGPA: 5.72 / 7.00.</p></div>
+				</div>
+			</section>
+
+			<section class="cv-section">
+				<h2>Teaching and other experience</h2>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>2020 – 2022</strong><span>Mumbai, India</span></div>
+					<div><h3>Subject Matter Expert – Physics</h3><p class="cv-entry__org">Jaro Education</p><p>Developed physics educational content and coordinated academic and production teams.</p></div>
+				</div>
+				<div class="cv-entry">
+					<div class="cv-entry__meta"><strong>2019 – 2020</strong><span>Mumbai, India</span></div>
+					<div><h3>Teaching Assistant</h3><p class="cv-entry__org">Ramnarain Ruia Autonomous College</p><p>Delivered undergraduate lectures and laboratory sessions.</p></div>
+				</div>
+			</section>
+
+			<section class="cv-section">
+				<h2>Technical skills</h2>
+				<div class="cv-skills">
+					<div><strong>Optical characterization</strong><span>Spectroscopic ellipsometry; WVASE32 modelling of complex optical constants, film thickness and graded refractive-index profiles.</span></div>
+					<div><strong>Vibrational spectroscopy</strong><span>Raman and FTIR measurements; transmission and reflectance; spectral processing, band assignment and interpretation.</span></div>
+					<div><strong>Microscopy and analysis</strong><span>SEM imaging and thin-film morphology analysis; SIMS data interpretation.</span></div>
+					<div><strong>Thin-film processing</strong><span>Thermal annealing and electric-field treatments; familiarity with electron-beam evaporation (PVD).</span></div>
+					<div><strong>Scientific software</strong><span>Origin, WVASE32, MATLAB and SRIM; Python for scientific data analysis (developing).</span></div>
+					<div><strong>Programming and writing</strong><span>C and C++; LaTeX; MS Office.</span></div>
+					<div><strong>Languages</strong><span>Marathi and Hindi (native); English (professional); Croatian and Urdu (basic).</span></div>
+				</div>
+			</section>
+
+			<section class="cv-section">
+				<h2>Selected publications</h2>
+				<ol class="cv-publications">
+					<li>Kamble, H., Sancho-Parramon, J., and Janicki, V. “Tuning the optical properties of Ag layers in the infrared region via thermally induced ion diffusion.” <em>Optical Materials</em> (2025): 117765. <a href="https://doi.org/10.1016/j.optmat.2025.117765">doi:10.1016/j.optmat.2025.117765</a></li>
+					<li>Sancho-Parramon, J., Amochkina, T., Wilbrandt, S., Kamble, H., et al. “Optical Characterisation of Al Island Films: A Round Robin Test.” <em>Coatings</em> 13, no. 6 (2023): 1073. <a href="https://doi.org/10.3390/coatings13061073">doi:10.3390/coatings13061073</a></li>
+				</ol>
+			</section>
+
+			<section class="cv-section">
+				<h2>Additional research publications</h2>
+				<ol class="cv-publications" start="3">
+					<li>Pradhan, N., Kamble, H. “Studies of Krypton implanted Silicon Materials at Low Energy ion beam for Electronic devices.” <em>International Journal of Industrial Electronics and Electrical Engineering</em>, Vol. 7, Dec. 2019. <a href="https://www.researchgate.net/profile/Hrishikesh-Kamble">ResearchGate</a></li>
+					<li>Maru, A., Kamble, H., et al. “Mg doped ZnO dilute magnetic oxides prepared by chemical method.” <em>International Journal of Chemical and Physical Sciences</em> 5 (2020): 44–49. <a href="https://www.researchgate.net/profile/Hrishikesh-Kamble">ResearchGate</a></li>
+				</ol>
+			</section>
+
+			<section class="cv-section">
+				<h2>Manuscripts</h2>
+				<ul>
+					<li>“The effect of electric field treatment on the structural and optical properties of dielectric thin films” — manuscript in internal co-author review.</li>
+					<li>“Morphology tuning of metal thin films for infrared optical losses using electric-field-assisted dissolution” — manuscript in preparation.</li>
+				</ul>
+			</section>
+
+			<section class="cv-section">
+				<h2>Conferences and presentations</h2>
+				<ul class="cv-compact-list">
+					<li><strong>2026</strong> — Electric-field-induced structural modifications in Y₂O₃. NANOTECH France 2026, Paris, France (oral).</li>
+					<li><strong>2025</strong> — Silver diffusion in TiO₂ thin films. YUCOMAT 2025, Montenegro (oral).</li>
+					<li><strong>2025</strong> — Crystallization in TiO₂ thin films. Solid-State Science Meeting, Zagreb (oral).</li>
+					<li><strong>2025</strong> — Structural and optical modifications in dielectric thin films. PhD Symposium, Zagreb (oral).</li>
+					<li><strong>2024</strong> — Plasmon coupling in Al island films. Workshop on Optical Thin Films 2024 (oral).</li>
+					<li><strong>2023</strong> — Ion implantation in silicon thin films. NANOTEXNOLOGY 2023, Greece (oral).</li>
+					<li><strong>2019</strong> — Krypton implanted silicon materials. National Conference, Mumbai (oral — Best Paper Award).</li>
+				</ul>
+			</section>
+
+			<section class="cv-section">
+				<h2>Awards and achievements</h2>
+				<ul>
+					<li>Best Paper Award — National Conference, Mumbai (2019), presentation on Krypton-implanted silicon materials.</li>
+					<li>Silver Medal (college level) in M.Sc. Physics, Ramnarain Ruia Autonomous College (2019).</li>
+				</ul>
+			</section>
+
+			<section class="cv-section">
+				<h2>Professional service and community</h2>
+				<ul>
+					<li>Member, Board of Studies – Department of Physics, Ramnarain Ruia Autonomous College, Mumbai.</li>
+					<li>Representative of Assistants, Council of Physics – IRB Zagreb.</li>
+					<li>Co-Organiser, Infinity Physics Symposium, Department of Physics, Ramnarain Ruia Autonomous College, Mumbai.</li>
+				</ul>
+			</section>
+			<footer class="cv-document__footer">Hrishikesh Kamble · Academic CV</footer>
+		</article>
+	</div>
+</Layout>
+<script>
+	const printButton = document.querySelector<HTMLButtonElement>('[data-print-cv]');
+	printButton?.addEventListener('click', () => window.print());
+</script>

@@ -108,8 +108,8 @@ Do not claim these commands were run unless an execution environment actually ra
 ## Current development state (2026-12-05)
 
 - The bookshelf homepage and interior book layout are implemented.
-- Physics now contains the supplied academic profile, publications, manuscripts, project, methods, presentations and verified CV links.
-- Academic profile details and links have been transcribed from the supplied two-page CV. The PDF itself is not currently hosted as a website download.
+- Physics is presented as a visual research portfolio: animated thin-film schematic, three research themes, one featured paper, methods, project status and academic profile links. Full career history is reserved for the downloadable CV.
+- Academic profile details and links have been transcribed from the supplied two-page CV. A structured CV page provides a Print / Save as PDF option; the original uploaded PDF is not yet hosted as a direct file.
 - Poetry includes the three owner-supplied YouTube videos and selected event photographs from the owner's ZIP archive.
 - About uses one supplied portrait and retains the Camble/Kamble spelling story.
 - Poems, philosophy entries and journal posts are now file-based Astro content collections with static detail routes.
@@ -122,9 +122,17 @@ Do not claim these commands were run unless an execution environment actually ra
 ### 2026-12-05 — Add owner-supplied academic and creative material; introduce writing collections
 
 - Added the academic record and verified CV links from the supplied two-page academic CV.
-- Added academic profile details and professional links, selected YouTube performances and optimized event photographs. The CV PDF itself is not hosted as a download.
+- Added academic profile details and professional links, selected YouTube performances and optimized event photographs. The original CV PDF is not hosted as a direct file; the CV page can be printed or saved to PDF.
 - Added file-based Astro collections for poems, philosophy writings and journal entries, with archive pages and static detail routes.
 - Added `CONTENT_GUIDE.md` with GitHub browser steps, frontmatter fields, Devanagari guidance and publishing rules.
 - Updated About and Contact with supplied material. Did not publish the CV phone number.
 - Added an explicit note to use neutral video labels where YouTube titles could not be confirmed.
 - GitHub Actions build/deployment verification is pending for this commit.
+
+### 2026-12-05 — Redesign Physics as a visual research portfolio
+
+- Replaced the long CV-like research page with an editorial hero, animated thin-film schematic, three concise research themes, featured first-author publication, compact methods, current project and academic links.
+- Added responsive layouts and reduced-motion fallbacks for all decorative scientific animations.
+- Added a structured CV page with a browser Print / Save as PDF action so the complete career record lives separately from the short Research portfolio.
+- Retained factual details from the supplied CV; the full academic record is available on a separate print-ready CV page.
+- Awaiting GitHub Actions build and deployment verification.
