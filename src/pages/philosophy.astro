@@ -1,6 +1,10 @@
 ---
+import { getCollection } from 'astro:content';
 import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const entries = (await getCollection('philosophy', ({ data }) => data.draft !== true))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Layout title="Philosophy" description="Short philosophical writings, essays and reflections by Hrishikesh Camble.">
 	<BookSpread kicker="The questions" title="Philosophy." lede="A place for questions that keep unfolding, and thoughts that are still finding their shape.">
@@ -10,7 +14,21 @@ import Layout from '../layouts/Layout.astro';
 			<p>The aim is not to present a finished philosophy, but to make room for inquiry and to follow ideas carefully.</p>
 		</div>
 		<div class="book-prose">
-			<p class="eyebrow">Possible shelves</p>
+			<p class="eyebrow">Writing archive</p>
+			<h2 class="book-prose__heading">Essays and reflections.</h2>
+			{entries.length ? (
+				<ul class="content-list">
+					{entries.map((entry) => (
+						<li class="content-list__item">
+							<a href={base + 'philosophy/' + entry.id + '/'}>{entry.data.title}</a>
+							<time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+							{entry.data.description && <p>{entry.data.description}</p>}
+						</li>
+					))}
+				</ul>
+			) : <p class="placeholder">The first reflections will appear here as they are written.</p>}
+			<hr />
+			<p class="eyebrow">Recurring questions</p>
 			<ul class="book-list">
 				<li>Existence, meaning and the self</li>
 				<li>Ethics, society and politics</li>
@@ -18,10 +36,6 @@ import Layout from '../layouts/Layout.astro';
 				<li>Books, thinkers and intellectual histories</li>
 				<li>Questions from everyday life</li>
 			</ul>
-			<hr />
-			<p class="eyebrow">Writing archive</p>
-			<h2 class="book-prose__heading">Notes in progress.</h2>
-			<p class="placeholder">Short essays and reflections will appear here with their original dates and, where useful, reading references.</p>
 		</div>
 	</BookSpread>
 </Layout>

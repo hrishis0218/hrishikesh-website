@@ -8,8 +8,8 @@ This file is the durable project memory for AI coding agents and contributors. R
 - Default branch: `main`
 - Framework: Astro 7, static output.
 - Hosting: GitHub Pages via `.github/workflows/deploy.yml`.
-- Current configured site: `https://hrishis0218.github.io`
-- Astro base path: `/hrishikesh-website` (important for all internal links and assets).
+- Configured site: `https://hrishis0218.github.io`
+- Astro base path: `/hrishikesh-website`.
 - Package manager: npm; lockfile is committed.
 - Node engine: >=22.12.0.
 
@@ -17,62 +17,69 @@ This file is the durable project memory for AI coding agents and contributors. R
 
 Personal website combining academic/research work and creative writing. The owner describes the desired identity as: “A researcher, a writer and a curious mind.”
 
-Planned sections:
-- Home
-- About
-- Physics / Research
-- Poetry
-- Philosophy
-- Journal
-- Contact
+Planned sections: Home, About, Physics / Research, Poetry, Philosophy, Journal and Contact.
 
-Design direction:
-- Editorial, literary, minimalist; warm ivory, charcoal and muted accent colours.
-- Fast, lightweight, mobile-first and readable on desktop and phones.
-- Avoid heavy graphics, gratuitous animation, visual clutter and unnecessary dependencies.
-- The owner is the final design decision-maker. Discuss material changes in information architecture or visual direction before implementing them.
+Design direction: editorial, literary and minimalist; warm ivory, charcoal and muted accent colours. Fast, lightweight, mobile-first and readable on desktop and phones. Avoid heavy graphics, gratuitous animation, visual clutter and unnecessary dependencies. The owner is the final design decision-maker; discuss material changes in information architecture or visual direction before implementing them.
 
 ## Existing architecture
 
-- `src/pages/`: Astro route pages.
-- `src/components/`: reusable UI components (Header, Footer, PageIntro).
+- `src/pages/`: Astro routes.
+- `src/components/`: reusable UI components (Header, Footer, PageIntro, BookSpread).
 - `src/layouts/Layout.astro`: document shell, SEO metadata, theme bootstrap.
-- `src/styles/global.css`: design tokens, global components, page styles, responsive breakpoints.
-- `public/`: static assets.
+- `src/styles/global.css`: design tokens and global styles.
+- `src/styles/content.css`: content-specific presentation for academic profiles, media galleries and Markdown entries.
+- `src/content.config.ts`: Astro content collection schemas and loaders.
+- `src/content/poems/`, `src/content/philosophy/`, `src/content/journal/`: Markdown writing archives.
+- `public/images/`: optimized website photographs.
+- `public/files/`: downloadable documents.
 - `.github/workflows/deploy.yml`: GitHub Pages build/deploy.
 - `astro.config.mjs`: static output, site URL and base path.
 
-Use `import.meta.env.BASE_URL` for internal route construction. Do not hard-code root-relative links that break on the current GitHub Pages project base. Revisit base configuration when a custom domain is connected.
+Use `import.meta.env.BASE_URL` for internal route construction and public assets. Do not hard-code root-relative links that break on the current GitHub Pages project base.
 
 ## Existing conventions and features
 
-- Light/dark theme is already implemented using `document.documentElement.dataset.theme`, CSS custom properties, and localStorage key `hrishikesh-theme`. Preserve the existing behaviour and accessible labels.
+- Light/dark theme uses `document.documentElement.dataset.theme`, CSS custom properties, and localStorage key `hrishikesh-theme`. Preserve behaviour and accessible labels.
 - Responsive mobile navigation and a skip-to-content link are present.
 - CSS is organised in cascade layers: reset, base, components, pages, utilities.
-- Existing CSS variables define colour, typography, spacing and layout tokens. Prefer these over one-off values.
-- Reduced-motion preferences are respected in global CSS.
-- Current page routes include `/`, `/about/`, `/research/`, `/poetry/`, and `/contact/`.
+- Reduced-motion preferences are respected.
+- Routes include Home, About, Physics, Poetry, Philosophy, Journal, Contact and the legacy `/research/` route.
+- The homepage uses six CSS-drawn book spines linking to the six main sections. Interior destinations use a reusable two-page reading layout.
+- Keep the books as ordinary semantic links; direct URLs and crawlable content are important.
+- Devanagari poetry typography is supported with Noto Serif Devanagari; UI uses Noto Sans Devanagari where appropriate.
 
-## Content and typography rules
+## Content and factuality rules
 
-- Do not invent academic affiliations, titles, publication metadata, project claims, awards, profile URLs, or contact details. Ask for source details or leave a clearly marked placeholder.
-- Poetry must support Devanagari Unicode. Use a suitable Devanagari font (preferred family: Noto Serif Devanagari for literary poem text; Noto Sans Devanagari for UI where appropriate) with generous line height and preserved stanza breaks.
-- Do not transliterate or alter a poem's language/script unless explicitly requested.
-- Keep poems distraction-free and readable. Avoid justified alignment for verse; preserve authored line breaks.
-- Philosophy and Journal entries should be easy to add and archive. Prefer Astro content collections or Markdown/MDX if/when that architecture is introduced.
+- Do not invent academic affiliations, titles, publication metadata, project claims, awards, profile URLs or contact details. Use the supplied academic CV as the source of truth unless the owner supplies an update.
+- Academic/public name: Hrishikesh Kamble. Creative name: Hrishikesh Camble. Retain the supplied explanation of the spelling on About.
+- Do not publish a phone number unless the owner explicitly requests it. Email and online academic profile URLs from the supplied CV are used on Contact and Physics.
+- Poetry must support Devanagari Unicode. Do not transliterate or alter the poem's language/script unless requested.
+- Keep poems distraction-free and readable. Avoid justified alignment; preserve authored line breaks and stanza breaks.
+- The CV states PhD thesis submitted, with defence expected February–March 2027. Do not silently change this status.
+- Videos supplied by the owner are embedded on Poetry. Only label a video with a confirmed title; unknown titles should use a neutral label.
 
-## UI/UX quality checklist — perform for every change
+## Adding writing
+
+- Use Astro content collections for poems, philosophy and journal posts.
+- One Markdown file per item, in its matching `src/content/` folder.
+- Every item requires `title` and `date`; `description`, `tags` and `draft` are optional (draft defaults to false).
+- Poems also use `language` (defaults to `en`) and `script` (Latin, Devanagari, Arabic or Other).
+- Set `draft: true` to keep content out of the public build.
+- For poems, use Markdown hard line breaks (two spaces at the end of each verse line) and blank lines between stanzas.
+- See `CONTENT_GUIDE.md` for the step-by-step GitHub editing guide and examples.
+
+## UI/UX quality checklist — every change
 
 1. Inspect affected components, styles, routes and existing patterns before editing.
 2. Check desktop and narrow mobile layouts; avoid horizontal overflow.
 3. Check keyboard navigation, visible focus, semantic HTML, labels and contrast.
 4. Check light and dark themes for all affected elements.
-5. Check hover, focus, active and disabled states where applicable.
+5. Check hover, focus and active states where applicable.
 6. Check images, fonts, links, route base paths and empty/placeholder states.
 7. Respect `prefers-reduced-motion`; interactions must not depend on animation.
 8. Avoid regressions to navigation, theme persistence, SEO metadata and footer.
 9. Run a production build and inspect the relevant GitHub Actions run after push.
-10. Report exactly what was tested and what could not be tested; do not claim visual/browser testing unless it was actually performed.
+10. Report exactly what was tested and what could not be tested; do not claim visual/browser testing unless it happened.
 
 ## Development commands
 
@@ -85,14 +92,6 @@ npm run build
 npm run preview
 ```
 
-The previous project workflow notes an optional background dev server:
-```bash
-astro dev --background
-astro dev status
-astro dev logs
-astro dev stop
-```
-
 Do not claim these commands were run unless an execution environment actually ran them.
 
 ## GitHub change workflow
@@ -101,45 +100,31 @@ Do not claim these commands were run unless an execution environment actually ra
 - Inspect current file contents and current blob SHA before every file update.
 - Prefer small, logically grouped commits with descriptive messages.
 - Avoid overwriting user changes; re-fetch before updating if the file may have changed.
-- For multi-file updates, update files sequentially when they depend on fresh SHAs; do not update the same path concurrently.
-- Push to `main` only for changes intended to publish immediately. Use a feature branch and pull request for risky or broad changes.
+- For multi-file updates, stage a Git tree and create one atomic commit where practical.
+- Push to `main` only for changes intended to publish immediately.
 - Never edit unrelated repositories (for example the separate Navyug Infra site).
 - After a push to `main`, check the matching GitHub Actions workflow run and deployment result.
 
 ## Current development state (2026-12-05)
 
-- The repository is an existing Astro site, not a blank starter.
-- GitHub Pages workflow exists and the latest observed run (2026-08-04) completed successfully.
-- Home page now presents six CSS-drawn book spines linking to About, Physics, Poetry, Philosophy, Journal and Contact. Interior destinations use a reusable two-page reading layout.
-- Existing dark mode toggle is present in the shared header and theme implementation. Keep it as the single theme control; its visible label now switches between Dark and Light.
-- Owner's new design idea: make the homepage an interactive bookshelf. Books should represent About, Physics/Research, Poetry, Philosophy, Journal and Contact. Clicking a book should open its section. Design the experience to remain light, responsive and accessible; a book-opening transition may be used, but the content must remain normal, crawlable page content with direct URLs/fallback navigation.
-- Devanagari poetry typography is a confirmed requirement.
-- Philosophy and Journal routes/navigation are now present. Physics is the preferred section name; /research/ remains as a legacy explainer linking to /physics/.
+- The bookshelf homepage and interior book layout are implemented.
+- Physics now contains the supplied academic profile, publications, manuscripts, project, methods, presentations and verified CV links.
+- Academic profile details and links have been transcribed from the supplied two-page CV. The PDF itself is not currently hosted as a website download.
+- Poetry includes the three owner-supplied YouTube videos and selected event photographs from the owner's ZIP archive.
+- About uses one supplied portrait and retains the Camble/Kamble spelling story.
+- Poems, philosophy entries and journal posts are now file-based Astro content collections with static detail routes.
+- `CONTENT_GUIDE.md` explains how to add and publish Markdown entries through GitHub's web interface.
+- The existing theme switch remains the only theme control. Do not add a duplicate.
+- The current GitHub Pages deployment succeeded for commit `73ce0f868461e1a5561c83d0c0afde4729377f37`; a build and deploy check for the new content commit is still required.
 
 ## Change log
 
-Append a dated entry after each meaningful implementation. Include files touched, design/technical decisions, tests performed and known limitations.
+### 2026-12-05 — Add owner-supplied academic and creative material; introduce writing collections
 
-### 2026-12-05 — Establish durable project handbook
-
-- Updated `AGENTS.md` with repository identity, Astro architecture, established commands, design direction, Devanagari poetry requirements, UI/UX review checklist, and GitHub change workflow.
-- Confirmed the repository is `hrishis0218/hrishikesh-website`, default branch `main`, and GitHub Pages deployment is configured.
-- No application source files were changed.
-- GitHub Actions workflow was triggered by the documentation commit; its status was still in progress at the time of the check.
-- No local production build or visual browser test was performed during this documentation-only change.
-
-
-### 2026-12-05 — First personal-library implementation
-
-- Replaced the homepage's old hero/diagram/pathway layout with six interactive, responsive book spines.
-- Added a brief lift/pull interaction before ordinary navigation; links remain semantic, direct and crawlable.
-- Added reusable BookSpread.astro for two-page reading layouts on interior pages; mobile stacks the pages vertically for readability.
-- Added Physics, Philosophy and Journal routes; updated About, Poetry and Contact; kept /research/ as a legacy explainer linking to /physics/.
-- Updated public branding to Hrishikesh Camble while explaining the official Kamble spelling on About.
-- Added the supplied Camble or Kamble origin story to About without inventing additional biographical details.
-- Added Noto Serif Devanagari and Noto Sans Devanagari font loading and a language-tagged Devanagari placeholder.
-- Updated header/footer navigation and made the existing theme toggle label explicitly show Dark or Light. No duplicate theme control was added.
-- Preserved the existing Astro/GitHub Pages setup and BASE_URL-aware internal links.
-- Source review covered semantic links, accessible labels, focus styles, reduced-motion fallback, desktop/mobile breakpoints, theme persistence and deployment configuration.
-- GitHub Actions run 47522163280 completed successfully: both the Astro production build and GitHub Pages deployment jobs passed.
-- A live visual/browser inspection was not performed in this environment; the owner should review the deployed version at desktop and mobile widths and report any visual adjustments.
+- Added the academic record and verified CV links from the supplied two-page academic CV.
+- Added academic profile details and professional links, selected YouTube performances and optimized event photographs. The CV PDF itself is not hosted as a download.
+- Added file-based Astro collections for poems, philosophy writings and journal entries, with archive pages and static detail routes.
+- Added `CONTENT_GUIDE.md` with GitHub browser steps, frontmatter fields, Devanagari guidance and publishing rules.
+- Updated About and Contact with supplied material. Did not publish the CV phone number.
+- Added an explicit note to use neutral video labels where YouTube titles could not be confirmed.
+- GitHub Actions build/deployment verification is pending for this commit.

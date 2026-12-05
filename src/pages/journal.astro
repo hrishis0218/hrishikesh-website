@@ -1,17 +1,31 @@
 ---
+import { getCollection } from 'astro:content';
 import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const entries = (await getCollection('journal', ({ data }) => data.draft !== true))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <Layout title="Journal" description="A personal journal of observations, reading notes, travel writing and ideas by Hrishikesh Camble.">
 	<BookSpread kicker="The ongoing" title="Journal." lede="A running record of things read, noticed, made, questioned and remembered.">
 		<div slot="left" class="book-prose">
 			<p>The Journal is the least specialised shelf in this library. It can hold a travel note, a reading list, a personal essay, a small discovery or a thought that doesn't belong neatly under physics, poetry or philosophy.</p>
-			<p>Entries will be organised chronologically, with their own titles, dates and optional photographs or reading references.</p>
+			<p>Entries are organised chronologically, with their own titles, dates and optional descriptions.</p>
 		</div>
 		<div class="book-prose">
 			<p class="eyebrow">The archive</p>
-			<h2 class="book-prose__heading">The first pages are still being written.</h2>
-			<p class="placeholder">New entries will appear here as a dated reading list. The publishing structure will be kept simple so that adding a post does not require redesigning the website.</p>
+			<h2 class="book-prose__heading">Notes from the margins.</h2>
+			{entries.length ? (
+				<ul class="content-list">
+					{entries.map((entry) => (
+						<li class="content-list__item">
+							<a href={base + 'journal/' + entry.id + '/'}>{entry.data.title}</a>
+							<time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+							{entry.data.description && <p>{entry.data.description}</p>}
+						</li>
+					))}
+				</ul>
+			) : <p class="placeholder">The journal is ready for its first entry.</p>}
 		</div>
 	</BookSpread>
 </Layout>

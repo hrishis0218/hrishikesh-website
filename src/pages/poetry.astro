@@ -1,26 +1,66 @@
 ---
+import { getCollection } from 'astro:content';
 import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const poems = (await getCollection('poems', ({ data }) => data.draft !== true))
+	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const videos = [
+	{ id: 'Sfl3BbEeLGw', title: 'Performance recording', note: 'A poetry performance recording' },
+	{ id: 'KzZ996YuZkc', title: 'My first performance', note: 'The first poetry performance' },
+	{ id: 'QzPgMCnB8v4', title: 'Dastaan-e-Tareef', note: 'Dastaan-e-Tareef · HRISHI CAMBLE · inkStation' },
+];
+const photographs = [
+	{ file: 'images/mic-portrait.webp', alt: 'Hrishikesh at a microphone in front of an event backdrop', caption: 'At the microphone' },
+	{ file: 'images/panel-discussion.webp', alt: 'Hrishikesh taking part in a seated discussion before an audience', caption: 'In conversation' },
+];
 ---
-<Layout title="Poetry" description="Poems, performances and recordings by Hrishikesh Camble.">
+<Layout title="Poetry" description="Written poems, spoken-word performances and event photographs by Hrishikesh Camble.">
 	<BookSpread kicker="The expression" title="Poetry." lede="Words on a page, words spoken aloud, and the moments in which they find an audience.">
 		<div slot="left" class="book-prose">
-			<p>This is a reading room for written poems and performances. Some work will be presented as text; some will live as recitations, recordings or fragments from the stage.</p>
-			<p>Poems will be shown in the script and language in which they were written. Devanagari text will use a dedicated literary typeface, with line breaks and stanza spacing preserved rather than squeezed into ordinary paragraph formatting.</p>
-			<p class="poetry-script" lang="hi">यहाँ आपकी चुनी हुई कविताएँ अपने मूल रूप में रखी जाएँगी।</p>
+			<p>This is a reading room for written poems and performances. Some work belongs on the page; some is meant to be heard, carried by a voice and shared in a room.</p>
+			<p>Poems will appear in the language and script in which they were written. Devanagari text uses a dedicated literary typeface, and the publishing format preserves line breaks and stanza spacing.</p>
+			<hr />
+			<p class="eyebrow">Written work</p>
+			<h2 class="book-prose__heading">The poems.</h2>
+			{poems.length ? (
+				<ul class="content-list">
+					{poems.map((poem) => (
+						<li class="content-list__item">
+							<a href={base + 'poetry/' + poem.id + '/'}>{poem.data.title}</a>
+							<time datetime={poem.data.date.toISOString()}>{poem.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+							{poem.data.description && <p>{poem.data.description}</p>}
+						</li>
+					))}
+				</ul>
+			) : <p class="placeholder">The written collection is being prepared. The performance archive below is the first part of this shelf.</p>}
 		</div>
 		<div class="book-prose">
-			<p class="eyebrow">The collection</p>
-			<h2 class="book-prose__heading">Poems and performances.</h2>
-			<ul class="book-list">
-				<li>Selected written poetry</li>
-				<li>Video recitations and performances</li>
-				<li>Photographs from poetry events</li>
-				<li>Publication and performance credits</li>
-			</ul>
-			<hr />
 			<p class="eyebrow">Watch and listen</p>
-			<p class="placeholder">YouTube videos and external performance links will be added when the channel and individual recordings are selected.</p>
+			<h2 class="book-prose__heading">Performances.</h2>
+			<div class="video-grid">
+				{videos.map((video) => (
+					<article class="video-card">
+						<div class="video-frame">
+							<iframe src={'https://www.youtube-nocookie.com/embed/' + video.id} title={video.title + ' by Hrishikesh Camble'} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+						</div>
+						<h3>{video.title}</h3>
+						<p>{video.note}</p>
+						<a href={'https://youtu.be/' + video.id} target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+					</article>
+				))}
+			</div>
+			<hr />
+			<p class="eyebrow">From the events</p>
+			<h2 class="book-prose__heading">A few moments.</h2>
+			<div class="photo-grid">
+				{photographs.map((photo) => (
+					<figure class="photo-card">
+						<img src={base + photo.file} alt={photo.alt} loading="lazy" />
+						<figcaption>{photo.caption}</figcaption>
+					</figure>
+				))}
+			</div>
 		</div>
 	</BookSpread>
 </Layout>
