@@ -112,7 +112,7 @@ Do not claim these commands were run unless an execution environment actually ra
 - Academic profile details and links have been transcribed from the supplied two-page CV. A structured CV page provides a Print / Save as PDF option; the original uploaded PDF is not yet hosted as a direct file.
 - Poetry includes the three owner-supplied YouTube videos and selected event photographs from the owner's ZIP archive.
 - About uses one supplied portrait and retains the Camble/Kamble spelling story.
-- Poems, philosophy entries and journal posts are now file-based Astro content collections with static detail routes.
+- Poems, philosophy entries and journal posts are now file-based Astro content collections with static detail routes. The poetry archive has eight published poems transcribed from the owner’s note exports; two title-only notes are retained as unpublished drafts.
 - `CONTENT_GUIDE.md` explains how to add and publish Markdown entries through GitHub's web interface.
 - The existing theme switch remains the only theme control. Do not add a duplicate.
 - The current GitHub Pages deployment succeeded for commit `73ce0f868461e1a5561c83d0c0afde4729377f37`; a build and deploy check for the new content commit is still required.
@@ -136,3 +136,13 @@ Do not claim these commands were run unless an execution environment actually ra
 - Added a structured CV page with a browser Print / Save as PDF action so the complete career record lives separately from the short Research portfolio.
 - Retained factual details from the supplied CV; the full academic record is available on a separate print-ready CV page.
 - Awaiting GitHub Actions build and deployment verification.
+
+
+### 2026-12-05 — Import the first poetry collection
+
+- Transcribed eight complete poems from the supplied HTML note exports into separate UTF-8 Markdown entries in `src/content/poems/`.
+- Preserved Hindi and Marathi Unicode text, line breaks, stanza breaks and author signatures; no transliteration or editorial correction was intended.
+- Used original note timestamps as archive dates and labels them as notebook dates, not publication dates.
+- Retained two title-only notes (`यादों की बारात` and `मैं एक नज़्म हु`) as unpublished drafts because their source files contain no poem body.
+- Updated the Poetry introduction and poem detail date label.
+- Awaiting build and deployment verification.

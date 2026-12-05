@@ -13,7 +13,7 @@ const { Content } = await render(entry);
 <Layout title={entry.data.title + ' — Poetry'} description={entry.data.description ?? 'A poem by Hrishikesh Camble.'}>
 	<BookSpread kicker="A poem" title={entry.data.title} lede={entry.data.description ?? 'From the poetry collection.'}>
 		<div slot="left" class="book-prose">
-			<p class="eyebrow">Published {entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+			<p class="eyebrow">From the notebook · {entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
 			<p><a class="text-link" href={base + 'poetry/'}>← Back to Poetry</a></p>
 		</div>
 		<div class="entry-prose entry-prose--poem" lang={entry.data.language} data-script={entry.data.script}>
