@@ -141,4 +141,5 @@ Append a dated entry after each meaningful implementation. Include files touched
 - Updated header/footer navigation and made the existing theme toggle label explicitly show Dark or Light. No duplicate theme control was added.
 - Preserved the existing Astro/GitHub Pages setup and BASE_URL-aware internal links.
 - Source review covered semantic links, accessible labels, focus styles, reduced-motion fallback, desktop/mobile breakpoints, theme persistence and deployment configuration.
-- Production build and live visual/browser checks are pending the GitHub Actions run; no local browser render was performed in this environment.
+- GitHub Actions run 47522163280 completed successfully: both the Astro production build and GitHub Pages deployment jobs passed.
+- A live visual/browser inspection was not performed in this environment; the owner should review the deployed version at desktop and mobile widths and report any visual adjustments.
