@@ -1,28 +1,27 @@
 ---
 const year = new Date().getFullYear();
 const configuredBase = import.meta.env.BASE_URL;
-const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
-const route = (path: string) => `${base}${path}`;
+const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
+const route = (path: string) => base + path;
 ---
-
 <footer class="site-footer">
 	<div class="site-footer__inner shell">
 		<div class="site-footer__identity">
-			<a href={route('')} class="site-footer__name">Hrishikesh Kamble</a>
-			<p>Physicist <span aria-hidden="true">·</span> Researcher <span aria-hidden="true">·</span> Poet</p>
+			<a href={route('')} class="site-footer__name">Hrishikesh Camble</a>
+			<p>A researcher <span aria-hidden="true">·</span> a writer <span aria-hidden="true">·</span> a curious mind</p>
 		</div>
-
 		<nav aria-label="Footer navigation">
 			<ul class="site-footer__links">
 				<li><a href={route('about/')}>About</a></li>
-				<li><a href={route('research/')}>Research</a></li>
+				<li><a href={route('physics/')}>Physics</a></li>
 				<li><a href={route('poetry/')}>Poetry</a></li>
+				<li><a href={route('philosophy/')}>Philosophy</a></li>
+				<li><a href={route('journal/')}>Journal</a></li>
 				<li><a href={route('contact/')}>Contact</a></li>
 			</ul>
 		</nav>
-
 		<div class="site-footer__meta">
-			<p>&copy; {year} Hrishikesh Kamble</p>
+			<p>&copy; {year} Hrishikesh Camble</p>
 			<a href="#top">Back to top <span aria-hidden="true">↑</span></a>
 		</div>
 	</div>

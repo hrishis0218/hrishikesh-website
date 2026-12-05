@@ -1,89 +1,70 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
 const configuredBase = import.meta.env.BASE_URL;
-const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
-const route = (path: string) => `${base}${path}`;
-
-const pathways = [
-	{
-		number: '01',
-		title: 'About',
-		description: 'A brief introduction to a practice shaped by observation and expression.',
-		path: 'about/',
-	},
-	{
-		number: '02',
-		title: 'Research',
-		description: 'Scientific questions, working methods, and a verified record of research.',
-		path: 'research/',
-	},
-	{
-		number: '03',
-		title: 'Poetry',
-		description: 'A quiet reading space for poems and poetic practice.',
-		path: 'poetry/',
-	},
-	{
-		number: '04',
-		title: 'Contact',
-		description: 'A place for research, literary, and general correspondence.',
-		path: 'contact/',
-	},
+const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
+const route = (path: string) => base + path;
+const books = [
+	{ number: '01', title: 'About', subtitle: 'the person', path: 'about/', colour: 'sand', height: 'about' },
+	{ number: '02', title: 'Physics', subtitle: 'the researcher', path: 'physics/', colour: 'green', height: 'physics' },
+	{ number: '03', title: 'Poetry', subtitle: 'the expression', path: 'poetry/', colour: 'clay', height: 'poetry' },
+	{ number: '04', title: 'Philosophy', subtitle: 'the questions', path: 'philosophy/', colour: 'lavender', height: 'philosophy' },
+	{ number: '05', title: 'Journal', subtitle: 'the ongoing', path: 'journal/', colour: 'ochre', height: 'journal' },
+	{ number: '06', title: 'Contact', subtitle: 'the connection', path: 'contact/', colour: 'slate', height: 'contact' },
 ];
 ---
-
-<Layout description="Hrishikesh Kamble is a physicist, researcher, and poet exploring matter through experiments and human experience through language.">
-	<section class="home-hero shell" aria-labelledby="home-title">
-		<div>
-			<div class="home-hero__identity">
-				<p>Physicist <span aria-hidden="true">·</span> Researcher <span aria-hidden="true">·</span> Poet</p>
-			</div>
-			<h1 id="home-title">Hrishikesh Kamble</h1>
-			<blockquote>
-				“I study matter through experiments and human experience through language.”
-			</blockquote>
-		</div>
-
-		<div class="field-diagram" aria-hidden="true">
-			<div class="field-diagram__orbit"></div>
-			<div class="field-diagram__core"></div>
-			<span class="field-diagram__label field-diagram__label--matter">Matter</span>
-			<span class="field-diagram__label field-diagram__label--language">Language</span>
-		</div>
+<Layout description="Hrishikesh Camble — a researcher, a writer and a curious mind. Explore his work in physics, poetry, philosophy and personal writing.">
+	<section class="home-opening shell" aria-labelledby="home-title">
+		<p class="eyebrow">A PERSONAL LIBRARY · EST. 2026</p>
+		<h1 id="home-title">Hrishikesh <em>Camble.</em></h1>
+		<p class="home-opening__identity">A researcher, a writer and a curious mind.</p>
+		<p class="home-opening__lede">A place for the things I study, the words I write, and the questions I keep returning to.</p>
 	</section>
-
-	<section class="home-statement" aria-labelledby="statement-title">
-		<div class="home-statement__inner shell">
-			<p class="eyebrow">Two modes of attention</p>
-			<div class="home-statement__copy">
-				<h2 id="statement-title">Precision is not only a scientific value.</h2>
-				<p>
-					Research asks what can be measured. Poetry asks what can be named. This website
-					brings both practices into one evolving record, without confusing the different
-					kinds of truth each one seeks.
-				</p>
-			</div>
+	<section class="home-library shell" aria-labelledby="library-title">
+		<div class="home-library__heading">
+			<div><p class="eyebrow">Choose a volume</p><h2 id="library-title">My little library.</h2></div>
+			<p class="home-library__hint">Pull a book from the shelf <span aria-hidden="true">↓</span></p>
 		</div>
-	</section>
-
-	<section class="section-block shell" aria-labelledby="explore-title">
-		<div class="section-heading">
-			<p class="eyebrow">Explore</p>
-			<h2 id="explore-title">Four ways into the work.</h2>
-		</div>
-
-		<div class="pathways">
-			{
-				pathways.map((item) => (
-					<a class="pathway" href={route(item.path)}>
-						<span class="pathway__number">{item.number}</span>
-						<h3>{item.title}</h3>
-						<p>{item.description}</p>
-						<span class="pathway__arrow" aria-hidden="true">→</span>
+		<div class="bookshelf" aria-label="Bookshelf: choose a book to explore">
+			<div class="bookshelf__back"></div>
+			<div class="bookshelf__books">
+				{books.map((book) => (
+					<a
+						class:list={['book-spine', 'book-spine--' + book.colour, 'book-spine--height-' + book.height]}
+						href={route(book.path)}
+						data-book-link
+						aria-label={'Open ' + book.title}
+					>
+						<span class="book-spine__number">{book.number}</span>
+						<span class="book-spine__title">{book.title}</span>
+						<span class="book-spine__subtitle">{book.subtitle}</span>
+						<span class="book-spine__imprint">H.C.</span>
 					</a>
-				))
-			}
+				))}
+			</div>
+			<div class="bookshelf__ledge" aria-hidden="true"></div>
+			<div class="bookshelf__feet" aria-hidden="true"><span></span><span></span></div>
+		</div>
+		<p class="home-library__caption">Each book opens onto a different part of the same curious life.</p>
+	</section>
+	<section class="home-afterword shell" aria-labelledby="afterword-title">
+		<div class="home-afterword__mark" aria-hidden="true">✳</div>
+		<div>
+			<p class="eyebrow">A note in the margin</p>
+			<h2 id="afterword-title">Not everything belongs on a shelf.</h2>
+			<p>The <a href={route('journal/')}>Journal</a> is for the things that don't fit neatly anywhere else: observations, discoveries, detours and unfinished thoughts.</p>
 		</div>
 	</section>
 </Layout>
+<script>
+	const bookLinks = document.querySelectorAll<HTMLAnchorElement>('[data-book-link]');
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+	bookLinks.forEach((book) => {
+		book.addEventListener('click', (event) => {
+			const mouseEvent = event as MouseEvent;
+			if (mouseEvent.button !== 0 || mouseEvent.metaKey || mouseEvent.ctrlKey || mouseEvent.shiftKey || mouseEvent.altKey || reducedMotion.matches) return;
+			event.preventDefault();
+			book.dataset.opening = 'true';
+			window.setTimeout(() => window.location.assign(book.href), 220);
+		});
+	});
+</script>

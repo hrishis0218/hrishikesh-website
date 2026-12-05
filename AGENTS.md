@@ -110,11 +110,11 @@ Do not claim these commands were run unless an execution environment actually ra
 
 - The repository is an existing Astro site, not a blank starter.
 - GitHub Pages workflow exists and the latest observed run (2026-08-04) completed successfully.
-- Home page currently uses a hero, statement section and four simple pathway links (About, Research, Poetry, Contact).
-- Existing dark mode toggle is already present in the shared header and theme implementation. Do not add a duplicate toggle.
+- Home page now presents six CSS-drawn book spines linking to About, Physics, Poetry, Philosophy, Journal and Contact. Interior destinations use a reusable two-page reading layout.
+- Existing dark mode toggle is present in the shared header and theme implementation. Keep it as the single theme control; its visible label now switches between Dark and Light.
 - Owner's new design idea: make the homepage an interactive bookshelf. Books should represent About, Physics/Research, Poetry, Philosophy, Journal and Contact. Clicking a book should open its section. Design the experience to remain light, responsive and accessible; a book-opening transition may be used, but the content must remain normal, crawlable page content with direct URLs/fallback navigation.
 - Devanagari poetry typography is a confirmed requirement.
-- Add Philosophy and Journal routes/navigation when implementing the agreed site information architecture.
+- Philosophy and Journal routes/navigation are now present. Physics is the preferred section name; /research/ remains as a legacy explainer linking to /physics/.
 
 ## Change log
 
@@ -127,3 +127,18 @@ Append a dated entry after each meaningful implementation. Include files touched
 - No application source files were changed.
 - GitHub Actions workflow was triggered by the documentation commit; its status was still in progress at the time of the check.
 - No local production build or visual browser test was performed during this documentation-only change.
+
+
+### 2026-12-05 — First personal-library implementation
+
+- Replaced the homepage's old hero/diagram/pathway layout with six interactive, responsive book spines.
+- Added a brief lift/pull interaction before ordinary navigation; links remain semantic, direct and crawlable.
+- Added reusable BookSpread.astro for two-page reading layouts on interior pages; mobile stacks the pages vertically for readability.
+- Added Physics, Philosophy and Journal routes; updated About, Poetry and Contact; kept /research/ as a legacy explainer linking to /physics/.
+- Updated public branding to Hrishikesh Camble while explaining the official Kamble spelling on About.
+- Added the supplied Camble or Kamble origin story to About without inventing additional biographical details.
+- Added Noto Serif Devanagari and Noto Sans Devanagari font loading and a language-tagged Devanagari placeholder.
+- Updated header/footer navigation and made the existing theme toggle label explicitly show Dark or Light. No duplicate theme control was added.
+- Preserved the existing Astro/GitHub Pages setup and BASE_URL-aware internal links.
+- Source review covered semantic links, accessible labels, focus styles, reduced-motion fallback, desktop/mobile breakpoints, theme persistence and deployment configuration.
+- Production build and live visual/browser checks are pending the GitHub Actions run; no local browser render was performed in this environment.

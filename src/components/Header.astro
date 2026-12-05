@@ -2,69 +2,48 @@
 const navItems = [
 	{ label: 'Home', path: '' },
 	{ label: 'About', path: 'about/' },
-	{ label: 'Research', path: 'research/' },
+	{ label: 'Physics', path: 'physics/' },
 	{ label: 'Poetry', path: 'poetry/' },
+	{ label: 'Philosophy', path: 'philosophy/' },
+	{ label: 'Journal', path: 'journal/' },
 	{ label: 'Contact', path: 'contact/' },
 ];
-
 const configuredBase = import.meta.env.BASE_URL;
-const base = configuredBase.endsWith('/') ? configuredBase : `${configuredBase}/`;
-const route = (path: string) => `${base}${path}`;
+const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
+const route = (path: string) => base + path;
 const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
 const currentPath = normalize(Astro.url.pathname);
 ---
-
 <header class="site-header" data-site-header>
 	<div class="site-header__inner shell">
-		<a class="brand" href={route('')} aria-label="Hrishikesh Kamble — home">
-			<span class="brand__mark" aria-hidden="true">HK</span>
-			<span class="brand__name">Hrishikesh Kamble</span>
+		<a class="brand" href={route('')} aria-label="Hrishikesh Camble — home">
+			<span class="brand__mark" aria-hidden="true">HC</span>
+			<span class="brand__name">Hrishikesh Camble</span>
 		</a>
-
 		<nav class="site-nav" id="site-navigation" aria-label="Primary navigation" data-navigation>
 			<ul>
-				{
-					navItems.map((item) => {
-						const href = route(item.path);
-						const isActive = currentPath === normalize(href);
-
-						return (
-							<li>
-								<a href={href} aria-current={isActive ? 'page' : undefined}>
-									{item.label}
-								</a>
-							</li>
-						);
-					})
-				}
+				{navItems.map((item) => {
+					const href = route(item.path);
+					const isActive = currentPath === normalize(href);
+					return <li><a href={href} aria-current={isActive ? 'page' : undefined}>{item.label}</a></li>;
+				})}
 			</ul>
 		</nav>
-
 		<div class="site-header__controls">
-			<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+			<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">
 				<span class="theme-toggle__disc" aria-hidden="true"></span>
-				<span class="theme-toggle__text">Theme</span>
+				<span class="theme-toggle__text">Dark</span>
 			</button>
-			<button
-				class="menu-toggle"
-				type="button"
-				aria-expanded="false"
-				aria-controls="site-navigation"
-				data-menu-toggle
-			>
-				<span class="sr-only">Open navigation</span>
-				<span aria-hidden="true"></span>
-				<span aria-hidden="true"></span>
+			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>
+				<span class="sr-only">Open navigation</span><span aria-hidden="true"></span><span aria-hidden="true"></span>
 			</button>
 		</div>
 	</div>
 </header>
-
 <script>
 	const header = document.querySelector<HTMLElement>('[data-site-header]');
 	const menuToggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 	const navigation = header?.querySelector<HTMLElement>('[data-navigation]');
-
 	const closeMenu = () => {
 		if (!header || !menuToggle) return;
 		header.removeAttribute('data-menu-open');
@@ -72,7 +51,6 @@ const currentPath = normalize(Astro.url.pathname);
 		const label = menuToggle.querySelector<HTMLElement>('.sr-only');
 		if (label) label.textContent = 'Open navigation';
 	};
-
 	menuToggle?.addEventListener('click', () => {
 		if (!header || !menuToggle) return;
 		const isOpen = header.hasAttribute('data-menu-open');
@@ -81,33 +59,23 @@ const currentPath = normalize(Astro.url.pathname);
 		const label = menuToggle.querySelector<HTMLElement>('.sr-only');
 		if (label) label.textContent = isOpen ? 'Open navigation' : 'Close navigation';
 	});
-
 	navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-
-	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape') closeMenu();
-	});
-
+	document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
 	const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const themeText = themeToggle?.querySelector<HTMLElement>('.theme-toggle__text');
 	const updateThemeLabel = () => {
 		if (!themeToggle) return;
 		const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-		themeToggle.setAttribute(
-			'aria-label',
-			`Switch to ${currentTheme === 'dark' ? 'light' : 'dark'} theme`,
-		);
+		themeToggle.setAttribute('aria-label', currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+		themeToggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+		if (themeText) themeText.textContent = currentTheme === 'dark' ? 'Light' : 'Dark';
 	};
-
 	updateThemeLabel();
 	themeToggle?.addEventListener('click', () => {
 		const currentTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 		const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
 		document.documentElement.dataset.theme = nextTheme;
-		try {
-			localStorage.setItem('hrishikesh-theme', nextTheme);
-		} catch {
-			// Theme persistence is optional when storage is unavailable.
-		}
+		try { localStorage.setItem('hrishikesh-theme', nextTheme); } catch { /* Storage is optional. */ }
 		updateThemeLabel();
 	});
 </script>

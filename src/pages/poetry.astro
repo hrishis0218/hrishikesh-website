@@ -1,50 +1,26 @@
 ---
-import PageIntro from '../components/PageIntro.astro';
+import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
 ---
-
-<Layout
-	title="Poetry"
-	description="Poetry and literary work by Hrishikesh Kamble."
->
-	<PageIntro
-		eyebrow="Poetry"
-		title="Language as another instrument of attention."
-		lede="A quiet reading space for Hrishikesh Kamble’s poetry. Selected poems and publication details will be added here as the literary archive is prepared."
-	/>
-
-	<section class="section-block shell" aria-labelledby="reading-room-title">
-		<article class="poem-sheet">
-			<p class="eyebrow">Reading room</p>
-			<h2 id="reading-room-title">Selected poem</h2>
-			<p class="poem-sheet__placeholder">
-				[Title and poem text forthcoming.]
-			</p>
-		</article>
-	</section>
-
-	<section class="section-block shell" aria-labelledby="poetry-index-title">
-		<div class="section-heading">
-			<p class="eyebrow">Index</p>
-			<h2 id="poetry-index-title">An archive taking shape.</h2>
+<Layout title="Poetry" description="Poems, performances and recordings by Hrishikesh Camble.">
+	<BookSpread kicker="The expression" title="Poetry." lede="Words on a page, words spoken aloud, and the moments in which they find an audience.">
+		<div slot="left" class="book-prose">
+			<p>This is a reading room for written poems and performances. Some work will be presented as text; some will live as recitations, recordings or fragments from the stage.</p>
+			<p>Poems will be shown in the script and language in which they were written. Devanagari text will use a dedicated literary typeface, with line breaks and stanza spacing preserved rather than squeezed into ordinary paragraph formatting.</p>
+			<p class="poetry-script" lang="hi">यहाँ आपकी चुनी हुई कविताएँ अपने मूल रूप में रखी जाएँगी।</p>
 		</div>
-
-		<div class="poetry-index">
-			<section class="poetry-row" aria-labelledby="poems-title">
-				<h2 id="poems-title">Poems</h2>
-				<div class="poetry-row__content">
-					<h3 class="placeholder">[Selected poems forthcoming]</h3>
-					<p>Individual poems will be presented in focused, distraction-free reading pages.</p>
-				</div>
-			</section>
-
-			<section class="poetry-row" aria-labelledby="credits-title">
-				<h2 id="credits-title">Publication record</h2>
-				<div class="poetry-row__content">
-					<h3 class="placeholder">[Publication details forthcoming]</h3>
-					<p>Journal, anthology, and reading credits will be listed only after verification.</p>
-				</div>
-			</section>
+		<div class="book-prose">
+			<p class="eyebrow">The collection</p>
+			<h2 class="book-prose__heading">Poems and performances.</h2>
+			<ul class="book-list">
+				<li>Selected written poetry</li>
+				<li>Video recitations and performances</li>
+				<li>Photographs from poetry events</li>
+				<li>Publication and performance credits</li>
+			</ul>
+			<hr />
+			<p class="eyebrow">Watch and listen</p>
+			<p class="placeholder">YouTube videos and external performance links will be added when the channel and individual recordings are selected.</p>
 		</div>
-	</section>
+	</BookSpread>
 </Layout>

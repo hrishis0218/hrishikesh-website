@@ -1,58 +1,27 @@
 ---
-import PageIntro from '../components/PageIntro.astro';
+import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
 ---
-
-<Layout
-	title="About"
-	description="About Hrishikesh Kamble, a physicist, researcher, and poet."
->
-	<PageIntro
-		eyebrow="About"
-		title="A practice between observation and expression."
-		lede="Hrishikesh Kamble is a physicist, researcher, and poet. This page will grow into a verified account of his background, work, and interests."
-	/>
-
-	<section class="section-block shell" aria-labelledby="biography-title">
-		<div class="content-grid">
-			<div class="reading-panel prose">
-				<p class="eyebrow">Biography</p>
-				<h2 id="biography-title" class="sr-only">Biography</h2>
-				<p class="placeholder">[Short biographical note forthcoming.]</p>
-				<p>
-					Education, appointments, affiliations, and other factual details will be added
-					here once they have been confirmed.
-				</p>
-			</div>
-
-			<dl class="facts-list" aria-label="Profile details">
-				<div class="fact-row">
-					<dt>Practice</dt>
-					<dd>Physics, research, poetry</dd>
-				</div>
-				<div class="fact-row">
-					<dt>Affiliation</dt>
-					<dd class="placeholder">[To be added]</dd>
-				</div>
-				<div class="fact-row">
-					<dt>Location</dt>
-					<dd class="placeholder">[To be added]</dd>
-				</div>
-				<div class="fact-row">
-					<dt>Curriculum vitae</dt>
-					<dd class="placeholder">[Link forthcoming]</dd>
-				</div>
-			</dl>
+<Layout title="About" description="About Hrishikesh Camble, also known in official and academic records as Hrishikesh Kamble.">
+	<BookSpread kicker="The person behind the pages" title="About." lede="A researcher, a writer and a curious mind — with more than one way of looking at the world.">
+		<div slot="left" class="book-prose">
+			<p>I'm Hrishikesh Camble. By training, I'm a physicist; outside the laboratory, I write poetry, follow philosophical questions and collect observations about ordinary life.</p>
+			<p>This website brings those interests together. It is part academic record, part creative archive and part notebook: a place that can grow as the work and the questions grow.</p>
+			<p>I like the precision that research demands, but I'm equally drawn to the ambiguity, emotion and surprise that language can hold.</p>
 		</div>
-	</section>
-
-	<section class="approach-band" aria-labelledby="approach-title">
-		<div class="approach-band__inner shell">
-			<p class="eyebrow">Approach</p>
-			<blockquote id="approach-title">
-				Research and poetry are treated here as related disciplines of attention: one
-				insists on measurable evidence; the other, on the exact weight of experience.
-			</blockquote>
+		<div class="book-prose">
+			<p class="eyebrow">A note on the name</p>
+			<h2 class="book-prose__heading">Camble or Kamble?</h2>
+			<p>My official name is Hrishikesh Kamble. The other spelling began with a typo: before my first poetry performance, the organiser's social-media post introduced me as “Camble” instead of “Kamble”.</p>
+			<p>The mistake stuck. I began using Camble in personal spaces and, especially, around poetry performances and creative work. So you may come across both: <em>Kamble</em> in government and academic records, and <em>Camble</em> in much of my creative life.</p>
+			<hr />
+			<p class="eyebrow">A map of this site</p>
+			<ul class="book-list">
+				<li><strong>Physics</strong> — research, publications and projects.</li>
+				<li><strong>Poetry</strong> — poems, performances and recordings.</li>
+				<li><strong>Philosophy</strong> — questions, arguments and reflections.</li>
+				<li><strong>Journal</strong> — everything that doesn't fit a single shelf.</li>
+			</ul>
 		</div>
-	</section>
+	</BookSpread>
 </Layout>

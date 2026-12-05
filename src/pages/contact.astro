@@ -1,60 +1,21 @@
 ---
-import PageIntro from '../components/PageIntro.astro';
+import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
 ---
-
-<Layout
-	title="Contact"
-	description="Contact Hrishikesh Kamble regarding research, poetry, or general correspondence."
->
-	<PageIntro
-		eyebrow="Contact"
-		title="A point of contact."
-		lede="For research, literary, or general correspondence, use the relevant contact detail below once it has been published."
-	/>
-
-	<section class="section-block shell" aria-labelledby="contact-methods-title">
-		<div class="content-grid">
-			<div>
-				<div class="section-heading">
-					<p class="eyebrow">Correspondence</p>
-					<h2 id="contact-methods-title">Ways to get in touch.</h2>
-				</div>
-
-				<div class="contact-list">
-					<section class="contact-row" aria-labelledby="email-title">
-						<h2 id="email-title">Email</h2>
-						<div class="contact-row__content">
-							<h3 class="placeholder">[Email address forthcoming]</h3>
-							<p>For direct correspondence and general enquiries.</p>
-						</div>
-					</section>
-
-					<section class="contact-row" aria-labelledby="research-contact-title">
-						<h2 id="research-contact-title">Research</h2>
-						<div class="contact-row__content">
-							<h3 class="placeholder">[Research profile forthcoming]</h3>
-							<p>For scientific discussion, collaboration, and research-related enquiries.</p>
-						</div>
-					</section>
-
-					<section class="contact-row" aria-labelledby="literary-contact-title">
-						<h2 id="literary-contact-title">Literary</h2>
-						<div class="contact-row__content">
-							<h3 class="placeholder">[Literary profile forthcoming]</h3>
-							<p>For readings, publications, and poetry-related correspondence.</p>
-						</div>
-					</section>
-				</div>
-			</div>
-
-			<aside class="contact-note">
-				<strong>Contact details are being prepared.</strong>
-				<p>
-					No address or social profile has been guessed or inserted. Verified links can be added
-					without changing this page’s structure.
-				</p>
-			</aside>
+<Layout title="Contact" description="Contact Hrishikesh Camble for research, literary and general correspondence.">
+	<BookSpread kicker="The connection" title="Contact." lede="For research, collaborations, literary events, conversations or just to say hello.">
+		<div slot="left" class="book-prose">
+			<p>I'm glad to hear from people working on related research, organising literary events, sharing interesting ideas or simply wishing to connect.</p>
+			<p>This page will collect the most useful ways to reach me without turning into a long list of every platform I have ever joined.</p>
 		</div>
-	</section>
+		<div class="book-prose">
+			<p class="eyebrow">Correspondence</p>
+			<ul class="book-list book-list--contact">
+				<li><strong>Email</strong><span class="placeholder">Address to be added</span></li>
+				<li><strong>ResearchGate / ORCID</strong><span class="placeholder">Research profiles to be linked</span></li>
+				<li><strong>LinkedIn</strong><span class="placeholder">Professional profile to be linked</span></li>
+				<li><strong>Instagram / YouTube</strong><span class="placeholder">Creative profiles to be linked</span></li>
+			</ul>
+		</div>
+	</BookSpread>
 </Layout>

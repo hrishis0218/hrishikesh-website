@@ -1,0 +1,17 @@
+---
+import BookSpread from '../components/BookSpread.astro';
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Journal" description="A personal journal of observations, reading notes, travel writing and ideas by Hrishikesh Camble.">
+	<BookSpread kicker="The ongoing" title="Journal." lede="A running record of things read, noticed, made, questioned and remembered.">
+		<div slot="left" class="book-prose">
+			<p>The Journal is the least specialised shelf in this library. It can hold a travel note, a reading list, a personal essay, a small discovery or a thought that doesn't belong neatly under physics, poetry or philosophy.</p>
+			<p>Entries will be organised chronologically, with their own titles, dates and optional photographs or reading references.</p>
+		</div>
+		<div class="book-prose">
+			<p class="eyebrow">The archive</p>
+			<h2 class="book-prose__heading">The first pages are still being written.</h2>
+			<p class="placeholder">New entries will appear here as a dated reading list. The publishing structure will be kept simple so that adding a post does not require redesigning the website.</p>
+		</div>
+	</BookSpread>
+</Layout>

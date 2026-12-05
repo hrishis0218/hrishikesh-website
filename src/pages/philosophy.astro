@@ -1,0 +1,27 @@
+---
+import BookSpread from '../components/BookSpread.astro';
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Philosophy" description="Short philosophical writings, essays and reflections by Hrishikesh Camble.">
+	<BookSpread kicker="The questions" title="Philosophy." lede="A place for questions that keep unfolding, and thoughts that are still finding their shape.">
+		<div slot="left" class="book-prose">
+			<p>This section is for short pieces of thinking: reflections, questions, arguments and notes that emerge from reading, conversation and the experience of living.</p>
+			<p>Some may begin with a philosopher or a book; others may begin with an everyday observation that refuses to remain ordinary.</p>
+			<p>The aim is not to present a finished philosophy, but to make room for inquiry and to follow ideas carefully.</p>
+		</div>
+		<div class="book-prose">
+			<p class="eyebrow">Possible shelves</p>
+			<ul class="book-list">
+				<li>Existence, meaning and the self</li>
+				<li>Ethics, society and politics</li>
+				<li>Indian philosophical traditions</li>
+				<li>Books, thinkers and intellectual histories</li>
+				<li>Questions from everyday life</li>
+			</ul>
+			<hr />
+			<p class="eyebrow">Writing archive</p>
+			<h2 class="book-prose__heading">Notes in progress.</h2>
+			<p class="placeholder">Short essays and reflections will appear here with their original dates and, where useful, reading references.</p>
+		</div>
+	</BookSpread>
+</Layout>

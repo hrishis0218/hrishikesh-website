@@ -1,60 +1,13 @@
 ---
-import PageIntro from '../components/PageIntro.astro';
 import Layout from '../layouts/Layout.astro';
+const configuredBase = import.meta.env.BASE_URL;
+const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
 ---
-
-<Layout
-	title="Research"
-	description="Research profile, scientific interests, and publications by Hrishikesh Kamble."
->
-	<PageIntro
-		eyebrow="Research"
-		title="Questions, methods, and the discipline of evidence."
-		lede="This page is reserved for a clear, verifiable record of Hrishikesh Kamble’s scientific work. No affiliations, projects, or publications are listed until their details are confirmed."
-	/>
-
-	<section class="section-block shell" aria-labelledby="research-record-title">
-		<div class="section-heading">
-			<p class="eyebrow">Research record</p>
-			<h2 id="research-record-title">Work in preparation.</h2>
-			<p>
-				The structure below is ready for detailed research content while keeping the present
-				profile accurate and transparent.
-			</p>
-		</div>
-
-		<div class="research-list">
-			<section class="research-row" aria-labelledby="focus-title">
-				<h2 id="focus-title">Current focus</h2>
-				<div class="research-row__content">
-					<h3 class="placeholder">[Research focus forthcoming]</h3>
-					<p>Research questions, scientific context, and current project details will appear here.</p>
-				</div>
-			</section>
-
-			<section class="research-row" aria-labelledby="methods-title">
-				<h2 id="methods-title">Methods</h2>
-				<div class="research-row__content">
-					<h3 class="placeholder">[Experimental methods forthcoming]</h3>
-					<p>Instrumentation, measurement techniques, and analytical approaches will be added once verified.</p>
-				</div>
-			</section>
-
-			<section class="research-row" aria-labelledby="publications-title">
-				<h2 id="publications-title">Publications</h2>
-				<div class="research-row__content">
-					<h3 class="placeholder">[Verified publication list forthcoming]</h3>
-					<p>Entries will include complete citation details and direct links where available.</p>
-				</div>
-			</section>
-
-			<section class="research-row" aria-labelledby="profiles-title">
-				<h2 id="profiles-title">Research profiles</h2>
-				<div class="research-row__content">
-					<h3 class="placeholder">[Profile links forthcoming]</h3>
-					<p>ORCID, institutional, and scholarly profile links can be added here.</p>
-				</div>
-			</section>
-		</div>
+<Layout title="Research" description="Research profile of Hrishikesh Kamble.">
+	<section class="section-block shell legacy-route">
+		<p class="eyebrow">Section renamed</p>
+		<h1>Research now lives under Physics.</h1>
+		<p>This section has a new home as part of the personal library.</p>
+		<a class="text-link" href={base + 'physics/'}>Continue to Physics <span aria-hidden="true">→</span></a>
 	</section>
 </Layout>

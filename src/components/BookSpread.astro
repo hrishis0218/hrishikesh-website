@@ -1,0 +1,19 @@
+---
+interface Props { kicker: string; title: string; lede: string; }
+const { kicker, title, lede } = Astro.props;
+---
+<section class="book-reading shell" aria-label={title}>
+	<div class="book-reading__spread">
+		<article class="book-reading__page book-reading__page--left" aria-labelledby="book-page-title">
+			<p class="book-reading__kicker">{kicker}</p>
+			<h1 id="book-page-title">{title}</h1>
+			<p class="book-reading__lede">{lede}</p>
+			<div class="book-reading__body"><slot name="left" /></div>
+			<span class="book-reading__folio">HRISHIKESH CAMBLE <span>·</span> 01</span>
+		</article>
+		<article class="book-reading__page book-reading__page--right">
+			<div class="book-reading__body"><slot /></div>
+			<span class="book-reading__folio">A PERSONAL LIBRARY <span>·</span> 02</span>
+		</article>
+	</div>
+</section>
