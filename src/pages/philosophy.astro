@@ -4,57 +4,53 @@ import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const entries = (await getCollection('philosophy', ({ data }) => data.draft !== true))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const themes = [
-	{ number: '01', title: 'The self', note: 'Existence, identity and meaning', symbol: '∞' },
-	{ number: '02', title: 'The good', note: 'Ethics, society and politics', symbol: '↔' },
-	{ number: '03', title: 'Indian thought', note: 'Traditions, debates and schools', symbol: 'ॐ' },
-	{ number: '04', title: 'The thinkers', note: 'Books, arguments and intellectual histories', symbol: '◇' },
-	{ number: '05', title: 'The everyday', note: 'Questions hiding in ordinary life', symbol: '?' },
-];
 ---
-<Layout title="Philosophy" description="Questions, reading notes and philosophical reflections by Hrishikesh Camble.">
+<Layout title="Philosophy" description="Personal reflections on leaving, belonging, love, purpose, poetry and the questions that shape a life by Hrishikesh Camble.">
 	<div class="philosophy-page shell">
 		<header class="philosophy-hero">
 			<div class="philosophy-hero__copy">
-				<p class="philosophy-kicker">THE LIFE OF THE MIND</p>
-				<h1>Learning to ask <em>better questions.</em></h1>
-				<p>Philosophy is the space where curiosity slows down, turns around, and looks more carefully.</p>
-				<div class="philosophy-hero__languages"><span>क्यों?</span><span>का?</span><span dir="rtl">کیوں؟</span></div>
+				<p class="philosophy-kicker">THE PERSONAL NOTEBOOK</p>
+				<h1>A philosophy <em>of living.</em></h1>
+				<p>This is my journal as much as my philosophy: notes on leaving, belonging, love, loneliness, work, memory and the things that keep us moving.</p>
+				<div class="philosophy-hero__languages"><span>जीवन</span><span>विचार</span><span dir="rtl">زندگی</span></div>
 			</div>
 			<div class="philosophy-question-art" aria-hidden="true">
 				<span class="philosophy-question-art__ring"></span>
-				<span class="philosophy-question-art__word philosophy-question-art__word--one">WHY?</span>
-				<span class="philosophy-question-art__word philosophy-question-art__word--two">WHO?</span>
-				<span class="philosophy-question-art__word philosophy-question-art__word--three">WHAT IS REAL?</span>
+				<span class="philosophy-question-art__word philosophy-question-art__word--one">BECOMING</span>
+				<span class="philosophy-question-art__word philosophy-question-art__word--two">BELONGING</span>
+				<span class="philosophy-question-art__word philosophy-question-art__word--three">WHAT REMAINS?</span>
 				<span class="philosophy-question-art__spark">✳</span>
 			</div>
 		</header>
 
-		<section class="philosophy-themes" aria-labelledby="philosophy-themes-title">
+		<section class="philosophy-threads" aria-label="Recurring ideas">
+			<span>LEAVING</span><i>✳</i><span>LOVE</span><i>✳</i><span>SURVIVAL</span><i>✳</i><span>MEMORY</span><i>✳</i><span>BECOMING</span>
+		</section>
+
+		<section class="philosophy-archive" aria-labelledby="philosophy-archive-title">
 			<div class="philosophy-section-heading">
-				<div><p class="philosophy-kicker">QUESTIONS I RETURN TO</p><h2 id="philosophy-themes-title">A few open threads.</h2></div>
-				<p>Not a doctrine. A work in progress.</p>
+				<div><p class="philosophy-kicker">REFLECTIONS · {entries.length} PIECES</p><h2 id="philosophy-archive-title">Notes from a life in progress.</h2></div>
+				<p>Original titles stay with each piece.</p>
 			</div>
-			<div class="philosophy-theme-grid">
-				{themes.map((theme, index) => (
-					<article class:list={['philosophy-theme', 'philosophy-theme--' + (index + 1)]}>
-						<div><span>{theme.number}</span><span class="philosophy-theme__symbol">{theme.symbol}</span></div>
-						<h3>{theme.title}</h3>
-						<p>{theme.note}</p>
-					</article>
+			<div class="philosophy-card-grid">
+				{entries.map((entry, index) => (
+					<a class:list={['philosophy-card', 'philosophy-card--' + ((index % 5) + 1)]} href={base + 'philosophy/' + entry.id + '/'}>
+						<div class="philosophy-card__top">
+							<span>0{index + 1} / REFLECTION</span>
+							<time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
+						</div>
+						<h3>{entry.data.title}</h3>
+						{entry.data.originalTitle && <p class="philosophy-card__original" lang={entry.data.language}>{entry.data.originalTitle}</p>}
+						<p class="philosophy-card__description">{entry.data.description}</p>
+						{entry.data.contentNote && <span class="philosophy-card__note">CONTENT NOTE INCLUDED</span>}
+						<span class="philosophy-card__read">READ THE REFLECTION <b aria-hidden="true">↗</b></span>
+					</a>
 				))}
 			</div>
 		</section>
-
-		<section class="philosophy-writing" aria-labelledby="philosophy-writing-title">
-			<div><p class="philosophy-kicker">NOTES IN PROGRESS</p><h2 id="philosophy-writing-title">Essays & reflections.</h2></div>
-			{entries.length ? (
-				<ul class="philosophy-entry-list">
-					{entries.map((entry) => (
-						<li><a href={base + 'philosophy/' + entry.id + '/'}>{entry.data.title}<span aria-hidden="true">↗</span></a><time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></li>
-					))}
-				</ul>
-			) : <p class="philosophy-writing__note">The first reflections are still taking shape. This space is ready when they are.</p>}
-		</section>
+		<footer class="philosophy-afterword">
+			<span aria-hidden="true">✳</span>
+			<p>Not a finished philosophy. Just a record of what life has made me think, feel, question and keep.</p>
+		</footer>
 	</div>
 </Layout>

@@ -1,6 +1,5 @@
 ---
 import { getCollection, render } from 'astro:content';
-import BookSpread from '../../components/BookSpread.astro';
 import Layout from '../../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 export async function getStaticPaths() {
@@ -10,12 +9,27 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<Layout title={entry.data.title + ' — Philosophy'} description={entry.data.description ?? 'A philosophical reflection by Hrishikesh Camble.'}>
-	<BookSpread kicker="A reflection" title={entry.data.title} lede={entry.data.description ?? 'From the philosophy shelf.'}>
-		<div slot="left" class="book-prose">
-			<p class="eyebrow">Published {entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-			<p><a class="text-link" href={base + 'philosophy/'}>← Back to Philosophy</a></p>
+<Layout title={entry.data.title + ' — Philosophy'} description={entry.data.description ?? 'A reflection by Hrishikesh Camble.'}>
+	<article class="philosophy-entry shell" lang={entry.data.language ?? 'en'}>
+		<header class="philosophy-entry__header">
+			<a class="philosophy-entry__back" href={base + 'philosophy/'}>← ALL REFLECTIONS</a>
+			<p class="philosophy-entry__kicker">A PERSONAL REFLECTION · {entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+			<h1>{entry.data.title}</h1>
+			{entry.data.originalTitle && <p class="philosophy-entry__original" lang={entry.data.language}>{entry.data.originalTitle}</p>}
+			<p class="philosophy-entry__description">{entry.data.description}</p>
+		</header>
+		{entry.data.contentNote && (
+			<aside class="philosophy-entry__content-note" role="note">
+				<strong>CONTENT NOTE</strong>
+				<span>{entry.data.contentNote}</span>
+			</aside>
+		)}
+		<div class:list={['philosophy-entry__paper', 'entry-prose', entry.data.script === 'Devanagari' ? 'philosophy-entry__paper--devanagari' : '']} lang={entry.data.language ?? 'en'} dir={entry.data.script === 'Arabic' ? 'rtl' : 'ltr'}>
+			<Content />
 		</div>
-		<div class="entry-prose"><Content /></div>
-	</BookSpread>
+		<footer class="philosophy-entry__footer">
+			<a href={base + 'philosophy/'}>← Back to the reflections</a>
+			<a href="https://www.instagram.com/hrishic_writes/" target="_blank" rel="noreferrer">More words on Instagram ↗</a>
+		</footer>
+	</article>
 </Layout>

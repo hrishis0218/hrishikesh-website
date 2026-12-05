@@ -588,3 +588,105 @@
 		.poetry-hero__photo, .poetry-hero__photo img { min-height: 12.5rem; }
 	}
 }
+
+@layer components {
+	/* The personal Instagram is a genuine destination, not a footnote. */
+	.home-shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.home-instagram { display: inline-flex; width: fit-content; max-width: 100%; align-items: center; gap: .7rem; margin-top: 1.15rem; padding: .5rem .75rem .5rem .5rem; border: 1px solid rgb(214 119 89 / 42%); border-radius: .35rem; background: rgb(255 255 255 / 28%); color: var(--color-text); text-decoration: none; transition: background 180ms ease, transform 180ms ease; }
+	.home-instagram:hover { background: #f4d0bd; color: #482d2b; transform: translateY(-2px); }
+	.home-instagram__glyph { display: grid; width: 2rem; height: 2rem; flex: 0 0 2rem; place-items: center; border-radius: .5rem; background: linear-gradient(140deg, #f3b35e, #dc6b78 60%, #9564a6); color: white; font-size: 1.25rem; }
+	.home-instagram span:nth-child(2) { display: grid; gap: .05rem; }
+	.home-instagram small { color: #8d5b50; font-size: .5rem; font-weight: 800; letter-spacing: .12em; }
+	.home-instagram strong { font-family: var(--font-display); font-size: .95rem; }
+	.home-instagram > b { margin-left: .35rem; color: #a64e4d; font-size: .9rem; }
+
+	/* A reflective notebook: four essays as the main content, not topic placeholders. */
+	.philosophy-hero { background: radial-gradient(circle at 85% 22%, rgb(230 174 190 / 24%), transparent 31%), linear-gradient(125deg, #2d243e, #59446c 58%, #80546b); }
+	.philosophy-hero h1 { max-width: 10ch; }
+	.philosophy-hero__copy > p:not(.philosophy-kicker) { max-width: 34rem; }
+	.philosophy-hero__languages { font-family: var(--font-devanagari-serif); }
+	.philosophy-hero__languages span[dir="rtl"] { font-family: var(--font-urdu); }
+	.philosophy-question-art__word--one { background: #efc17d; }
+	.philosophy-question-art__word--two { background: #acd2c7; }
+	.philosophy-question-art__word--three { background: #d7b6d2; }
+	.philosophy-threads { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .65rem; margin-top: .8rem; padding: .75rem; background: #f0d7b6; color: #51403d; }
+	.philosophy-threads span { font-size: .59rem; font-weight: 800; letter-spacing: .16em; }
+	.philosophy-threads i { color: #b65e54; font-size: .75rem; font-style: normal; }
+	.philosophy-archive { margin-top: clamp(2.4rem, 5vw, 3.8rem); }
+	.philosophy-archive .philosophy-section-heading { align-items: end; }
+	.philosophy-archive .philosophy-section-heading h2 { max-width: 16ch; }
+	.philosophy-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+	.philosophy-card { position: relative; display: flex; min-height: 15rem; flex-direction: column; overflow: hidden; padding: clamp(1.05rem, 2.4vw, 1.55rem); color: #2f292c; text-decoration: none; box-shadow: 0 .4rem 1rem rgb(35 30 27 / 7%); transition: transform 180ms ease, box-shadow 180ms ease; }
+	.philosophy-card::after { position: absolute; right: -2.5rem; bottom: -3.2rem; width: 10rem; height: 10rem; border: 1px solid rgb(54 42 45 / 17%); border-radius: 50%; box-shadow: 0 0 0 1.2rem rgb(54 42 45 / 5%), 0 0 0 2.5rem rgb(54 42 45 / 3%); content: ''; pointer-events: none; }
+	.philosophy-card:hover { color: #2f292c; transform: translateY(-4px); box-shadow: 0 .9rem 1.5rem rgb(35 30 27 / 15%); }
+	.philosophy-card--1 { background: #e8c19d; }
+	.philosophy-card--2 { background: #c2ded3; }
+	.philosophy-card--3 { background: #d4c6e7; }
+	.philosophy-card--4 { background: #e6d58f; }
+	.philosophy-card--5 { background: #e4bfd0; }
+	.philosophy-card__top { display: flex; justify-content: space-between; gap: .8rem; color: rgb(47 41 44 / 64%); font-size: .55rem; font-weight: 800; letter-spacing: .11em; }
+	.philosophy-card h3 { position: relative; z-index: 1; max-width: 17ch; margin-top: 1.2rem; color: #302a2d; font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.03; }
+	.philosophy-card__original { position: relative; z-index: 1; margin-top: .45rem; color: #644d4a; font-family: var(--font-devanagari-serif); font-size: 1rem; line-height: 1.7; }
+	.philosophy-card__description { position: relative; z-index: 1; max-width: 34rem; margin-top: .65rem; color: #4a4140; font-size: .76rem; line-height: 1.6; }
+	.philosophy-card__note { position: relative; z-index: 1; width: fit-content; margin-top: .65rem; padding: .22rem .45rem; border: 1px solid rgb(110 63 48 / 38%); color: #70463b; font-size: .5rem; font-weight: 800; letter-spacing: .1em; }
+	.philosophy-card__read { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 1.15rem; color: #754d48; font-size: .55rem; font-weight: 800; letter-spacing: .13em; }
+	.philosophy-card__read b { font-size: .9rem; }
+	.philosophy-afterword { display: flex; align-items: center; gap: .9rem; margin-top: 1.3rem; padding: 1rem 1.2rem; border-top: 1px solid var(--color-line); color: var(--color-text-muted); }
+	.philosophy-afterword span { color: var(--color-accent); font-size: 1.3rem; }
+	.philosophy-afterword p { max-width: 46rem; font-family: var(--font-display); font-size: 1.05rem; font-style: italic; }
+
+	.philosophy-entry { max-width: 76rem; padding-top: 1.1rem; padding-bottom: 4rem; }
+	.philosophy-entry__header { overflow: hidden; padding: clamp(1.5rem, 4vw, 3.2rem); background: radial-gradient(circle at 88% 18%, rgb(230 174 190 / 20%), transparent 30%), linear-gradient(125deg, #2d243e, #59446c 58%, #80546b); color: #fff3e8; }
+	.philosophy-entry__back { display: inline-block; color: #f0c184; font-size: .58rem; font-weight: 800; letter-spacing: .14em; text-decoration: none; }
+	.philosophy-entry__back:hover { color: white; }
+	.philosophy-entry__kicker { margin-top: 1.5rem; color: #edbd89; font-size: .58rem; font-weight: 800; letter-spacing: .15em; }
+	.philosophy-entry__header h1 { max-width: 15ch; margin-top: .55rem; color: #fff5e8; font-size: clamp(2.4rem, 5vw, 4.1rem); line-height: 1.04; }
+	.philosophy-entry__original { margin-top: .55rem; color: #f0c5ad; font-family: var(--font-devanagari-serif); font-size: 1.08rem; line-height: 1.7; }
+	.philosophy-entry__description { max-width: 42rem; margin-top: 1rem; color: #e3d6e0; font-family: var(--font-display); font-size: 1rem; line-height: 1.6; }
+	.philosophy-entry__content-note { display: flex; align-items: start; gap: .8rem; margin: .8rem auto 0; padding: .8rem 1rem; border-left: 3px solid #b65d58; background: #f3d9d1; color: #4b3434; }
+	.philosophy-entry__content-note strong { flex: 0 0 auto; padding-top: .05rem; color: #8b4546; font-size: .55rem; letter-spacing: .11em; }
+	.philosophy-entry__content-note span { font-size: .72rem; line-height: 1.5; }
+	.philosophy-entry__paper { max-width: 58rem; margin: -1rem auto 0; padding: clamp(1.6rem, 5vw, 4rem); background: #f3e8d8; color: #332d29; box-shadow: 0 1rem 2.5rem rgb(20 16 15 / 11%); font-size: .95rem; line-height: 1.85; }
+	.philosophy-entry__paper p { margin: 0 0 1.15rem; color: #433a35; }
+	.philosophy-entry__paper p:last-child { margin-bottom: 0; }
+	.philosophy-entry__paper h2, .philosophy-entry__paper h3 { margin: 1.8rem 0 .7rem; color: #342b2b; }
+	.philosophy-entry__paper blockquote { margin: 1.3rem 0; padding: .2rem 1rem; border-left: 2px solid #c17c67; color: #6a4e48; font-family: var(--font-display); font-style: italic; }
+	.philosophy-entry__paper--devanagari { font-family: var(--font-devanagari-serif); font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 2.05; }
+	.philosophy-entry__paper--devanagari p { color: #3e342e; }
+	.philosophy-entry__footer { display: flex; justify-content: space-between; gap: 1rem; max-width: 58rem; margin: 1rem auto 0; }
+	.philosophy-entry__footer a { color: var(--color-accent); font-size: .7rem; font-weight: 700; text-decoration: none; }
+	.philosophy-entry__footer a:hover { text-decoration: underline; }
+
+	/* A visible invitation to follow the continuing body of poetry on Instagram. */
+	.poetry-instagram { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: clamp(.9rem, 2vw, 1.3rem); background: linear-gradient(110deg, #e9b5a7, #edc59d 55%, #d7bfdf); color: #352b32; }
+	.poetry-instagram__mark { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: .9rem; background: linear-gradient(140deg, #f5bb60, #e26779 58%, #9463a5); color: white; font-size: 2rem; }
+	.poetry-instagram__copy > p { color: #89574d; font-size: .53rem; font-weight: 800; letter-spacing: .14em; }
+	.poetry-instagram__copy h2 { margin-top: .15rem; color: #352b32; font-size: clamp(1.2rem, 2.1vw, 1.7rem); line-height: 1.08; }
+	.poetry-instagram__copy > span { display: block; max-width: 40rem; margin-top: .3rem; color: #5b4b4b; font-size: .68rem; line-height: 1.45; }
+	.poetry-instagram > a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .6rem; padding: .65rem .75rem; background: #4f344c; color: #fff2e5; text-decoration: none; }
+	.poetry-instagram > a:hover { background: #69445f; color: white; }
+	.poetry-instagram > a small { color: #edc6a9; font-size: .49rem; font-weight: 800; letter-spacing: .1em; }
+	.poetry-instagram > a strong { font-family: var(--font-display); font-size: 1rem; }
+	.poetry-instagram > a b { grid-column: 2; grid-row: 1 / 3; font-size: 1rem; }
+	.contact-profile--5 { background: #e4bfd0; }
+
+	@media (max-width: 62rem) {
+		.home-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.poetry-instagram { grid-template-columns: auto 1fr; }
+		.poetry-instagram > a { grid-column: 2; justify-self: start; }
+	}
+	@media (max-width: 46rem) {
+		.philosophy-card-grid { grid-template-columns: 1fr; }
+		.philosophy-card { min-height: 13rem; }
+		.philosophy-archive .philosophy-section-heading { align-items: start; flex-direction: column; }
+		.philosophy-entry__paper { margin-top: -.5rem; padding: 1.5rem 1.2rem; font-size: .88rem; line-height: 1.78; }
+		.philosophy-entry__paper--devanagari { font-size: 1.03rem; line-height: 2; }
+		.philosophy-entry__footer { align-items: start; flex-direction: column; padding-inline: .25rem; }
+		.poetry-instagram { grid-template-columns: auto 1fr; align-items: start; }
+		.poetry-instagram__mark { width: 2.45rem; height: 2.45rem; font-size: 1.5rem; }
+		.poetry-instagram > a { grid-column: 1 / -1; margin-left: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.home-instagram, .philosophy-card { transition: none; }
+	}
+}

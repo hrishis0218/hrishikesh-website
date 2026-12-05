@@ -4,18 +4,19 @@ import { z } from 'astro/zod';
 
 const commonWritingFields = z.object({
 	title: z.string(),
+	originalTitle: z.string().optional(),
 	date: z.coerce.date(),
 	description: z.string().optional(),
+	contentNote: z.string().optional(),
+	language: z.string().default('en'),
+	script: z.enum(['Latin', 'Devanagari', 'Arabic', 'Other']).default('Latin'),
 	tags: z.array(z.string()).default([]),
 	draft: z.boolean().default(false),
 });
 
 const poems = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/poems' }),
-	schema: commonWritingFields.extend({
-		language: z.string().default('en'),
-		script: z.enum(['Latin', 'Devanagari', 'Arabic', 'Other']).default('Latin'),
-	}),
+	schema: commonWritingFields,
 });
 
 const philosophy = defineCollection({
@@ -23,9 +24,4 @@ const philosophy = defineCollection({
 	schema: commonWritingFields,
 });
 
-const journal = defineCollection({
-	loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
-	schema: commonWritingFields,
-});
-
-export const collections = { poems, philosophy, journal };
+export const collections = { poems, philosophy };

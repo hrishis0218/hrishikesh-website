@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const route = (path: string) => base + path;
+const instagram = 'https://www.instagram.com/hrishic_writes/';
 const poems = (await getCollection('poems', ({ data }) => data.draft !== true))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const preview = (body: string) => {
@@ -48,6 +49,16 @@ const languageName = (code: string) => code === 'mr' ? 'Marathi' : code === 'hi'
 				<span>READ “समंदर” ↗</span>
 			</a>
 		</header>
+
+		<section class="poetry-instagram" aria-labelledby="poetry-instagram-title">
+			<div class="poetry-instagram__mark" aria-hidden="true">◎</div>
+			<div class="poetry-instagram__copy">
+				<p>THE FEED KEEPS MOVING</p>
+				<h2 id="poetry-instagram-title">There is more poetry beyond this page.</h2>
+				<span>New writing, fragments, shayari, performance moments and things that don't always make it into an archive.</span>
+			</div>
+			<a href={instagram} target="_blank" rel="noreferrer"><small>FOLLOW ON INSTAGRAM</small><strong>@hrishic_writes</strong><b aria-hidden="true">↗</b></a>
+		</section>
 
 		<section class="poetry-archive" aria-labelledby="poetry-archive-title">
 			<div class="poetry-section-heading">

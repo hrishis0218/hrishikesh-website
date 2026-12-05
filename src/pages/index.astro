@@ -7,10 +7,10 @@ const volumes = [
 	{ number: '01', title: 'About', note: 'the person', path: 'about/', colour: 'about', symbol: '✳' },
 	{ number: '02', title: 'Physics', note: 'light & matter', path: 'physics/', colour: 'physics', symbol: '⌁' },
 	{ number: '03', title: 'Poetry', note: 'शब्द · لفظ', path: 'poetry/', colour: 'poetry', symbol: '〰' },
-	{ number: '04', title: 'Philosophy', note: 'the questions', path: 'philosophy/', colour: 'philosophy', symbol: '◇' },
-	{ number: '05', title: 'Journal', note: 'notes & journeys', path: 'journal/', colour: 'journal', symbol: '✎' },
-	{ number: '06', title: 'Contact', note: 'say hello', path: 'contact/', colour: 'contact', symbol: '↗' },
+	{ number: '04', title: 'Philosophy', note: 'life in notes', path: 'philosophy/', colour: 'philosophy', symbol: '◇' },
+	{ number: '05', title: 'Contact', note: 'say hello', path: 'contact/', colour: 'contact', symbol: '↗' },
 ];
+const instagram = 'https://www.instagram.com/hrishic_writes/';
 ---
 <Layout description="Hrishikesh Camble — experimental physicist, Marathi and Urdu writer, and student of philosophy.">
 	<section class="home-artboard shell" aria-labelledby="home-title">
@@ -25,6 +25,11 @@ const volumes = [
 					<span lang="hi">हिन्दी</span>
 					<span lang="ur" dir="rtl">اردو</span>
 				</div>
+				<a class="home-instagram" href={instagram} target="_blank" rel="noreferrer">
+					<span class="home-instagram__glyph" aria-hidden="true">◎</span>
+					<span><small>MORE WORDS · POETRY · FRAGMENTS</small><strong>@hrishic_writes</strong></span>
+					<b aria-hidden="true">↗</b>
+				</a>
 			</div>
 			<div class="home-mosaic" aria-label="A glimpse of my work and life">
 				<figure class="home-mosaic__portrait">
@@ -49,7 +54,7 @@ const volumes = [
 
 		<div class="home-shelf-heading">
 			<div><p class="home-artboard__eyebrow">THE PERSONAL LIBRARY</p><h2>Choose where to wander.</h2></div>
-			<p>Six doors into the same curious life <span aria-hidden="true">↘</span></p>
+			<p>Five doors into the same curious life <span aria-hidden="true">↘</span></p>
 		</div>
 		<nav class="home-shelf" aria-label="Explore the website">
 			{volumes.map((volume) => (

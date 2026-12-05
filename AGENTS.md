@@ -17,7 +17,7 @@ This file is the durable project memory for AI coding agents and contributors. R
 
 Personal website combining academic/research work and creative writing. The owner describes the desired identity as: “A researcher, a writer and a curious mind.”
 
-Planned sections: Home, About, Physics / Research, Poetry, Philosophy, Journal and Contact.
+Planned sections: Home, About, Physics / Research, Poetry, Philosophy and Contact. Philosophy doubles as the personal journal.
 
 Design direction: expressive editorial identity rather than a monochrome book template. Use a confident palette (teal, coral, saffron, plum, lavender, sky blue), original photographs supplied by the owner, and distinct visual languages for physics, poetry and philosophy. Put signature content and navigation high on each page; avoid oversized name-only intros, long preambles, repetitive text-only layouts, generic media blocks and speculative scientific illustrations. Keep typography literary and readable, preserve Devanagari/Urdu script fidelity and stanza structure, support RTL, remain responsive and accessible, and respect reduced-motion preferences. The owner is the final design decision-maker.
 
@@ -29,7 +29,7 @@ Design direction: expressive editorial identity rather than a monochrome book te
 - `src/styles/global.css`: design tokens and global styles.
 - `src/styles/content.css`: content-specific presentation for academic profiles, media galleries and Markdown entries.
 - `src/content.config.ts`: Astro content collection schemas and loaders.
-- `src/content/poems/`, `src/content/philosophy/`, `src/content/journal/`: Markdown writing archives.
+- `src/content/poems/`, `src/content/philosophy/`: Markdown writing archives.
 - `public/images/`: optimized website photographs.
 - `public/files/`: downloadable documents.
 - `.github/workflows/deploy.yml`: GitHub Pages build/deploy.
@@ -43,8 +43,8 @@ Use `import.meta.env.BASE_URL` for internal route construction and public assets
 - Responsive mobile navigation and a skip-to-content link are present.
 - CSS is organised in cascade layers: reset, base, components, pages, utilities.
 - Reduced-motion preferences are respected.
-- Routes include Home, About, Physics, Poetry, Philosophy, Journal, Contact and the legacy `/research/` route.
-- The homepage uses a photo-led identity collage and six colourful section-cover links visible near the top. Some older sections may still use the reusable two-page reading layout; redesign pages when the owner requests a stronger visual identity.
+- Routes include Home, About, Physics, Poetry, Philosophy, Contact and the legacy `/research/` route. The former `/journal/` path redirects to Philosophy.
+- The homepage uses a photo-led identity collage and five colourful section-cover links visible near the top, plus a visible Instagram invitation. Some older sections may still use the reusable two-page reading layout; redesign pages when the owner requests a stronger visual identity.
 - Keep the books as ordinary semantic links; direct URLs and crawlable content are important.
 - Devanagari poetry typography is supported with Noto Serif Devanagari; Noto Nastaliq Urdu is loaded for Urdu/Arabic script where appropriate. Preserve original lines, stanzas and right-to-left direction.
 
@@ -60,9 +60,10 @@ Use `import.meta.env.BASE_URL` for internal route construction and public assets
 
 ## Adding writing
 
-- Use Astro content collections for poems, philosophy and journal posts.
+- Use Astro content collections for poems and philosophy reflections.
 - One Markdown file per item, in its matching `src/content/` folder.
-- Every item requires `title` and `date`; `description`, `tags` and `draft` are optional (draft defaults to false).
+- Every item requires `title` and `date`; `originalTitle`, `description`, `contentNote`, `language`, `script`, `tags` and `draft` are optional (draft defaults to false).
+- Philosophy is the personal journal: travel notes, life experiences, relationship reflections, essays and questions all belong in `src/content/philosophy/`.
 - Poems also use `language` (defaults to `en`) and `script` (Latin, Devanagari, Arabic or Other).
 - Set `draft: true` to keep content out of the public build.
 - For poems, use Markdown hard line breaks (two spaces at the end of each verse line) and blank lines between stanzas.
@@ -107,12 +108,12 @@ Do not claim these commands were run unless an execution environment actually ra
 
 ## Current development state (2026-12-05)
 
-- The bookshelf homepage and interior book layout are implemented.
+- The photo-led homepage and interior reading components are implemented.
 - Physics is presented as a visual research portfolio: animated thin-film schematic, three research themes, one featured paper, methods, project status and academic profile links. Full career history is reserved for the downloadable CV.
 - Academic profile details and links have been transcribed from the supplied two-page CV. A structured CV page provides a Print / Save as PDF option; the original uploaded PDF is not yet hosted as a direct file.
 - Poetry includes the three owner-supplied YouTube videos and selected event photographs from the owner's ZIP archive.
 - About uses one supplied portrait and retains the Camble/Kamble spelling story.
-- Poems, philosophy entries and journal posts are now file-based Astro content collections with static detail routes. The poetry archive has eight published poems transcribed from the owner’s note exports; two title-only notes are retained as unpublished drafts.
+- Poems and philosophy reflections are file-based Astro content collections with static detail routes. The poetry archive has eight published poems transcribed from the owner’s note exports; two title-only notes are retained as unpublished drafts. Philosophy is the personal journal.
 - `CONTENT_GUIDE.md` explains how to add and publish Markdown entries through GitHub's web interface.
 - The existing theme switch remains the only theme control. Do not add a duplicate.
 - The current GitHub Pages deployment succeeded for commit `73ce0f868461e1a5561c83d0c0afde4729377f37`; a build and deploy check for the new content commit is still required.
@@ -158,3 +159,16 @@ Do not claim these commands were run unless an execution environment actually ra
 - Added Noto Nastaliq Urdu and RTL poem presentation alongside existing Devanagari support.
 - Added responsive layouts and reduced-motion fallbacks for the new visual components.
 - Build and deployment status: to be verified by the GitHub Actions run for this commit.
+
+
+### 2026-12-05 — Make Philosophy the personal journal; add Instagram as a creative destination
+
+- Replaced the generic Philosophy topics page with an archive of four personal essays/reflections from the owner-supplied PDFs.
+- Gave the reflections editorial titles while retaining each source title alongside it.
+- Added a content note to the older “Gifts” reflection because it includes candid writing about suicide and loneliness.
+- Kept “Mai haar nahi maan sakta” unpublished as a draft because the PDF metadata names a different author (Arpita Kamble); confirm attribution before making it public.
+- Removed Journal from the homepage, header and footer. The old `/journal/` URL redirects to `/philosophy/`; the journal detail route was removed.
+- Added a prominent link to the owner-provided Instagram profile (@hrishic_writes) on Home, Poetry and Contact.
+- Updated the content guide so future personal/journal writing goes into Philosophy.
+- The one-year Hindi reflection was transcribed from the rendered PDF because its embedded text layer garbled Devanagari matras. The owner should review the live text for any OCR/transcription corrections.
+- Build and deployment status: to be verified for this commit.
