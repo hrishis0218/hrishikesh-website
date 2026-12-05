@@ -3,6 +3,7 @@ title: "औरत"
 date: 2021-01-30
 language: hi
 script: Devanagari
+form: ghazal
 draft: false
 ---
 

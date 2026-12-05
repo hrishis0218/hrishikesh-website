@@ -17,20 +17,26 @@ const videos = [
 	{ id: 'QzPgMCnB8v4', title: 'Dastaan-e-Tareef', host: 'inkStation', note: 'A poetry performance' },
 ];
 const photographs = [
-	{ file: 'images/mic-portrait.webp', alt: 'Hrishikesh at a microphone in front of an event backdrop', caption: 'At the microphone' },
-	{ file: 'images/poetry-orange-performance.webp', alt: 'Hrishikesh reading poetry on stage in an orange kurta', caption: 'A reading on stage' },
-	{ file: 'images/panel-discussion.webp', alt: 'Hrishikesh taking part in a seated discussion before an audience', caption: 'In conversation' },
-	{ file: 'images/poetry-speaking.webp', alt: 'Hrishikesh speaking into a microphone at a poetry event', caption: 'Words spoken aloud' },
-	{ file: 'images/poetry-panel-wide.webp', alt: 'Hrishikesh in a discussion with an audience', caption: 'A room full of ideas' },
-	{ file: 'images/poetry-panel-seated.webp', alt: 'Hrishikesh seated on stage during a discussion', caption: 'Listening, then speaking' },
-	{ file: 'images/poetry-stage-close.webp', alt: 'Hrishikesh holding a microphone during a reading', caption: 'The stage' },
+	{ file: 'images/poetry-orange-performance.webp', alt: 'Hrishi reading poetry on stage in an orange kurta', caption: 'A reading on stage' },
+	{ file: 'images/panel-discussion.webp', alt: 'Hrishi taking part in a seated discussion before an audience', caption: 'In conversation' },
+	{ file: 'images/poetry-speaking.webp', alt: 'Hrishi speaking into a microphone at a poetry event', caption: 'Words spoken aloud' },
+	{ file: 'images/poetry-panel-wide.webp', alt: 'Hrishi in a discussion with an audience', caption: 'A room full of ideas' },
+	{ file: 'images/poetry-panel-seated.webp', alt: 'Hrishi seated on stage during a discussion', caption: 'Listening, then speaking' },
+	{ file: 'images/poetry-stage-close.webp', alt: 'Hrishi holding a microphone during a reading', caption: 'The stage' },
 	{ file: 'images/poetry-community.webp', alt: 'A group photograph with fellow participants after an event', caption: 'The people around the words' },
-	{ file: 'images/sunset-portrait.webp', alt: 'Hrishikesh smiling outdoors beside the water at sunset', caption: 'A pause between pages' },
-	{ file: 'images/outside-zagreb.webp', alt: 'Hrishikesh outdoors on a sunny day', caption: 'Away from the stage' },
+	{ file: 'images/outside-zagreb.webp', alt: 'Hrishi outdoors on a sunny day', caption: 'Away from the stage' },
 ];
+
 const languageName = (code: string) => code === 'mr' ? 'Marathi' : code === 'hi' ? 'Hindi' : code === 'ur' ? 'Urdu' : code;
+const formName = (form: string) => form === 'sher' ? 'Sher · شعر' : form === 'ghazal' ? 'Ghazal · غزل' : 'Kavita · कविता';
+const filters = [
+	{ value: 'all', label: 'All writing', count: poems.length },
+	{ value: 'sher', label: 'Sher · شعر', count: poems.filter((poem) => poem.data.form === 'sher').length },
+	{ value: 'ghazal', label: 'Ghazal · غزل', count: poems.filter((poem) => poem.data.form === 'ghazal').length },
+	{ value: 'kavita', label: 'Kavita · कविता', count: poems.filter((poem) => poem.data.form === 'kavita').length },
+];
 ---
-<Layout title="Poetry" description="Marathi, Hindi and Urdu writing, spoken-word performances and photographs by Hrishikesh Camble.">
+<Layout title="Poetry" description="Marathi, Hindi and Urdu writing, spoken-word performances and photographs by Hrishi Camble.">
 	<div class="poetry-page shell">
 		<header class="poetry-hero">
 			<div class="poetry-hero__copy">
@@ -40,14 +46,10 @@ const languageName = (code: string) => code === 'mr' ? 'Marathi' : code === 'hi'
 				<div class="poetry-hero__languages"><span>मराठी</span><span>हिन्दी</span><span dir="rtl">اردو</span></div>
 			</div>
 			<figure class="poetry-hero__photo">
-				<img src={route('images/poetry-orange-performance.webp')} alt="Hrishikesh performing poetry on stage" width="1200" height="1200" fetchpriority="high" />
-				<figcaption><span>01 / SPOKEN WORD</span><span>Hrishikesh Camble</span></figcaption>
+				<img src={route('images/poetry-orange-performance.webp')} alt="Hrishi performing poetry on stage" width="1200" height="1200" fetchpriority="high" />
+				<figcaption><span>01 / SPOKEN WORD</span><span>Hrishi Camble</span></figcaption>
 			</figure>
-			<a class="poetry-hero__quote" href={route('poetry/samandar/')}>
-				<span>FROM A ONE-LINE POEM</span>
-				<strong lang="hi">मैं फिर कभी समंदर पे नही जाऊंगा</strong>
-				<span>READ “समंदर” ↗</span>
-			</a>
+			
 		</header>
 
 		<section class="poetry-instagram" aria-labelledby="poetry-instagram-title">
@@ -65,11 +67,18 @@ const languageName = (code: string) => code === 'mr' ? 'Marathi' : code === 'hi'
 				<div><p class="poetry-kicker">WRITTEN WORK · 01</p><h2 id="poetry-archive-title">The notebook.</h2></div>
 				<p>{poems.length} poems · original scripts and line breaks</p>
 			</div>
-			<div class="poetry-card-grid">
+			<nav class="poetry-categories" aria-label="Filter poems by form" data-poetry-categories>
+				{filters.map((filter) => (
+					<button type="button" class="poetry-category" data-poetry-filter={filter.value} aria-pressed={filter.value === 'all' ? 'true' : 'false'}>
+						<span>{filter.label}</span><b>{filter.count}</b>
+					</button>
+				))}
+			</nav>
+			<div class="poetry-card-grid" data-poetry-grid>
 				{poems.map((poem, index) => (
-					<a class:list={['poetry-card', 'poetry-card--' + ((index % 8) + 1)]} href={route('poetry/' + poem.id + '/')}>
+					<a class:list={['poetry-card', 'poetry-card--' + ((index % 8) + 1)]} data-poetry-card data-form={poem.data.form} href={route('poetry/' + poem.id + '/')}>
 						<div class="poetry-card__top">
-							<span>{languageName(poem.data.language)}</span>
+							<span>{formName(poem.data.form)} · {languageName(poem.data.language)}</span>
 							<time datetime={poem.data.date.toISOString()}>{poem.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
 						</div>
 						<h3 lang={poem.data.language}>{poem.data.title}</h3>
@@ -78,6 +87,7 @@ const languageName = (code: string) => code === 'mr' ? 'Marathi' : code === 'hi'
 					</a>
 				))}
 			</div>
+			<p class="poetry-filter-empty" data-poetry-empty hidden>No pieces in this category yet. This space is ready for the couplets and ghazals you add next.</p>
 			<p class="poetry-archive__note">A notebook date is not a publication date. These are the dates attached to the original notes.</p>
 		</section>
 

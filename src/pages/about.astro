@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
-<Layout title="About" description="Hrishikesh Camble — experimental physicist, Marathi and Urdu writer, and student of philosophy; also known in official records as Hrishikesh Kamble.">
+<Layout title="About" description="Hrishi Camble — experimental physicist, Marathi and Urdu writer, and student of philosophy.">
 	<div class="about-page shell">
 		<section class="about-hero">
 			<div class="about-hero__copy">
@@ -16,20 +16,20 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 				</div>
 			</div>
 			<figure class="about-hero__portrait">
-				<img src={base + 'images/hrishikesh-portrait.webp'} alt="Hrishikesh standing in a historic courtyard" width="1125" height="1500" fetchpriority="high" />
+				<img src={base + 'images/hrishikesh-portrait.webp'} alt="Hrishi wearing glasses and headphones in a historic courtyard" width="1125" height="1500" fetchpriority="high" />
 				<figcaption>A life that does not fit in one frame.</figcaption>
 			</figure>
 		</section>
 		<section class="about-lower">
 			<figure class="about-lower__photo">
-				<img src={base + 'images/sunset-portrait.webp'} alt="Hrishikesh outdoors beside the water at sunset" width="1200" height="900" loading="lazy" />
+				<img src={base + 'images/outside-zagreb.webp'} alt="Hrishi outdoors in Zagreb" width="1200" height="900" loading="lazy" />
 				<figcaption>Somewhere between work and wondering.</figcaption>
 			</figure>
 			<article class="about-name-note">
 				<p class="about-kicker">A NOTE ON THE NAME</p>
 				<h2>Kamble <i>/</i> Camble.</h2>
 				<p>My official name is Hrishikesh Kamble. Before my first poetry performance, an organiser's social-media post introduced me with a typo: “Camble”.</p>
-				<p>The spelling stayed with me. I use <em>Kamble</em> in official and academic records, and <em>Camble</em> in much of my creative life.</p>
+				<p>The spelling stayed with me. I use <em>Kamble</em> in official and academic records, and <em>Hrishi Camble</em> in much of my creative life.</p>
 				<a href={base + 'contact/'}>Get in touch <span aria-hidden="true">↗</span></a>
 			</article>
 		</section>

@@ -8,13 +8,14 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const formLabel = entry.data.form === 'sher' ? 'Sher · شعر' : entry.data.form === 'ghazal' ? 'Ghazal · غزل' : 'Kavita · कविता';
 const languageLabel = entry.data.language === 'mr' ? 'Marathi' : entry.data.language === 'hi' ? 'Hindi' : entry.data.language === 'ur' ? 'Urdu' : entry.data.language;
 ---
 <Layout title={entry.data.title + ' — Poetry'} description={entry.data.description ?? 'A poem by Hrishikesh Camble.'}>
 	<article class="poem-detail shell">
 		<header class="poem-detail__header">
 			<a class="poem-detail__back" href={base + 'poetry/'}>← ALL POEMS</a>
-			<p class="poem-detail__label">{languageLabel} · FROM THE NOTEBOOK</p>
+			<p class="poem-detail__label">{formLabel} · {languageLabel} · FROM THE NOTEBOOK</p>
 			<h1 lang={entry.data.language}>{entry.data.title}</h1>
 			<time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
 		</header>

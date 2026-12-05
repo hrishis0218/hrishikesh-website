@@ -28,6 +28,7 @@ date: 2026-12-05
 description: "Optional one-line introduction."
 language: hi
 script: Devanagari
+form: kavita
 draft: false
 ---
 
@@ -40,7 +41,7 @@ draft: false
 
 For verse, put **two spaces at the end of each line** to preserve line breaks. Leave a blank line between stanzas. The poem is published in the script you enter; it is not transliterated.
 
-Use \`language: hi\` for Hindi, \`mr\` for Marathi, \`ur\` for Urdu or \`en\` for English. The \`script\` value must be one of \`Latin\`, \`Devanagari\`, \`Arabic\` or \`Other\`. The Devanagari option applies the literary Devanagari font.
+Use \`language: hi\` for Hindi, \`mr\` for Marathi, \`ur\` for Urdu or \`en\` for English. The \`script\` value must be one of \`Latin\`, \`Devanagari\`, \`Arabic\` or \`Other\`. The Devanagari option applies the literary Devanagari font. For poem form, use `sher` for a standalone couplet / two-liner, `ghazal` for a ghazal, or `kavita` for longer poems and nazms. If omitted, the form defaults to `kavita`.
 
 ## Add a philosophy reflection
 
@@ -71,7 +72,19 @@ The \`title\` can be an editorial title, while \`originalTitle\` preserves the n
 
 ## Adding images and changing profile details
 
-Images used by the site live in \`public/images/\`. To add an image through GitHub, open that folder and use **Add file → Upload files**. Keep image filenames short and descriptive. The site's existing profile, academic record, profile links and CV download are maintained in the relevant Astro page files; you can give me updated information and I can make those changes directly.
+Images used by the site live in `public/images/`. To add an original photograph at its best available quality:
+
+1. Open the repository on GitHub and enter `public/images/`.
+2. Choose **Add file → Upload files**.
+3. Upload the original photo file from your phone or computer (full-resolution JPG, PNG or WebP). Do not upload a screenshot of the photo, and avoid sending it through an app that compresses it first.
+4. Give it a simple name such as `hrishi-sea-original.jpg` or `hrishi-reading-stage.jpg`.
+5. Commit the upload to `main`, then tell me the exact filename so I can place it on the site.
+
+The site should preserve each photo's natural aspect ratio. It should not stretch or crop it to fill a card. Some older images currently in the site are small web-optimised copies; replace those with the original files when available.
+
+For video, upload it to YouTube (public or unlisted) and share the video URL and its exact title. Avoid committing large video files to this repository; the site can link to YouTube and use its thumbnail.
+
+The site's existing profile, academic record, profile links and CV download are maintained in the relevant Astro page files; you can give me updated information and I can make those changes directly.
 
 ## What happens after you commit?
 

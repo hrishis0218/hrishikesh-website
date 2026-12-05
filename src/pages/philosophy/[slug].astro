@@ -9,11 +9,11 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<Layout title={entry.data.title + ' — Philosophy'} description={entry.data.description ?? 'A reflection by Hrishikesh Camble.'}>
+<Layout title={entry.data.title + ' — Philosophy'} description={entry.data.description ?? 'A reflection by Hrishi Camble.'}>
 	<article class="philosophy-entry shell" lang={entry.data.language ?? 'en'}>
 		<header class="philosophy-entry__header">
 			<a class="philosophy-entry__back" href={base + 'philosophy/'}>← ALL REFLECTIONS</a>
-			<p class="philosophy-entry__kicker">A PERSONAL REFLECTION · {entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+			<p class="philosophy-entry__kicker">A PERSONAL REFLECTION · {entry.data.dateLabel ?? entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
 			<h1>{entry.data.title}</h1>
 			{entry.data.originalTitle && <p class="philosophy-entry__original" lang={entry.data.language}>{entry.data.originalTitle}</p>}
 			<p class="philosophy-entry__description">{entry.data.description}</p>
