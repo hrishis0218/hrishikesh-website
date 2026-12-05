@@ -1,70 +1,65 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const configuredBase = import.meta.env.BASE_URL;
-const base = configuredBase.endsWith('/') ? configuredBase : configuredBase + '/';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const route = (path: string) => base + path;
-const books = [
-	{ number: '01', title: 'About', subtitle: 'the person', path: 'about/', colour: 'sand', height: 'about' },
-	{ number: '02', title: 'Physics', subtitle: 'the researcher', path: 'physics/', colour: 'green', height: 'physics' },
-	{ number: '03', title: 'Poetry', subtitle: 'the expression', path: 'poetry/', colour: 'clay', height: 'poetry' },
-	{ number: '04', title: 'Philosophy', subtitle: 'the questions', path: 'philosophy/', colour: 'lavender', height: 'philosophy' },
-	{ number: '05', title: 'Journal', subtitle: 'the ongoing', path: 'journal/', colour: 'ochre', height: 'journal' },
-	{ number: '06', title: 'Contact', subtitle: 'the connection', path: 'contact/', colour: 'slate', height: 'contact' },
+const volumes = [
+	{ number: '01', title: 'About', note: 'the person', path: 'about/', colour: 'about', symbol: '✳' },
+	{ number: '02', title: 'Physics', note: 'light & matter', path: 'physics/', colour: 'physics', symbol: '⌁' },
+	{ number: '03', title: 'Poetry', note: 'शब्द · لفظ', path: 'poetry/', colour: 'poetry', symbol: '〰' },
+	{ number: '04', title: 'Philosophy', note: 'the questions', path: 'philosophy/', colour: 'philosophy', symbol: '◇' },
+	{ number: '05', title: 'Journal', note: 'notes & journeys', path: 'journal/', colour: 'journal', symbol: '✎' },
+	{ number: '06', title: 'Contact', note: 'say hello', path: 'contact/', colour: 'contact', symbol: '↗' },
 ];
 ---
-<Layout description="Hrishikesh Camble — a researcher, a writer and a curious mind. Explore his work in physics, poetry, philosophy and personal writing.">
-	<section class="home-opening shell" aria-labelledby="home-title">
-		<p class="eyebrow">A PERSONAL LIBRARY · EST. 2026</p>
-		<h1 id="home-title">Hrishikesh <em>Camble.</em></h1>
-		<p class="home-opening__identity">A researcher, a writer and a curious mind.</p>
-		<p class="home-opening__lede">A place for the things I study, the words I write, and the questions I keep returning to.</p>
-	</section>
-	<section class="home-library shell" aria-labelledby="library-title">
-		<div class="home-library__heading">
-			<div><p class="eyebrow">Choose a volume</p><h2 id="library-title">My little library.</h2></div>
-			<p class="home-library__hint">Pull a book from the shelf <span aria-hidden="true">↓</span></p>
-		</div>
-		<div class="bookshelf" aria-label="Bookshelf: choose a book to explore">
-			<div class="bookshelf__back"></div>
-			<div class="bookshelf__books">
-				{books.map((book) => (
-					<a
-						class:list={['book-spine', 'book-spine--' + book.colour, 'book-spine--height-' + book.height]}
-						href={route(book.path)}
-						data-book-link
-						aria-label={'Open ' + book.title}
-					>
-						<span class="book-spine__number">{book.number}</span>
-						<span class="book-spine__title">{book.title}</span>
-						<span class="book-spine__subtitle">{book.subtitle}</span>
-						<span class="book-spine__imprint">H.C.</span>
-					</a>
-				))}
+<Layout description="Hrishikesh Camble — experimental physicist, Marathi and Urdu writer, and student of philosophy.">
+	<section class="home-artboard shell" aria-labelledby="home-title">
+		<div class="home-artboard__hero">
+			<div class="home-artboard__copy">
+				<p class="home-artboard__eyebrow"><span></span> A LIFE IN THREE CURRENTS</p>
+				<h1 id="home-title">Hrishikesh <em>Camble</em></h1>
+				<p class="home-artboard__roles">PHYSICIST <i>×</i> POET <i>×</i> PHILOSOPHY STUDENT</p>
+				<p class="home-artboard__note">I follow light in the laboratory, language on the page, and ideas wherever they lead.</p>
+				<div class="home-artboard__languages" aria-label="Languages">
+					<span lang="mr">मराठी</span>
+					<span lang="hi">हिन्दी</span>
+					<span lang="ur" dir="rtl">اردو</span>
+				</div>
 			</div>
-			<div class="bookshelf__ledge" aria-hidden="true"></div>
-			<div class="bookshelf__feet" aria-hidden="true"><span></span><span></span></div>
+			<div class="home-mosaic" aria-label="A glimpse of my work and life">
+				<figure class="home-mosaic__portrait">
+					<img src={route('images/hrishikesh-portrait.webp')} alt="Hrishikesh standing in a historic courtyard" width="1125" height="1500" fetchpriority="high" />
+					<figcaption>THE PERSON · 01</figcaption>
+				</figure>
+				<figure class="home-mosaic__stage">
+					<img src={route('images/poetry-orange-performance.webp')} alt="Hrishikesh performing poetry on stage" width="1200" height="1200" fetchpriority="high" />
+					<figcaption>THE POET · 02</figcaption>
+				</figure>
+				<div class="home-mosaic__science">
+					<svg viewBox="0 0 320 150" role="img" aria-label="Abstract light waves crossing a field">
+						<path d="M0 44 C30 5 54 83 88 44 S145 5 178 44 S235 83 270 44 S300 12 320 30" />
+						<path d="M0 73 C30 34 54 112 88 73 S145 34 178 73 S235 112 270 73 S300 41 320 59" />
+						<path d="M0 102 C30 63 54 141 88 102 S145 63 178 102 S235 141 270 102 S300 70 320 88" />
+						<circle cx="178" cy="73" r="5" />
+					</svg>
+					<div><span>THE PHYSICIST · 03</span><strong>Light / Matter</strong></div>
+				</div>
+			</div>
 		</div>
-		<p class="home-library__caption">Each book opens onto a different part of the same curious life.</p>
-	</section>
-	<section class="home-afterword shell" aria-labelledby="afterword-title">
-		<div class="home-afterword__mark" aria-hidden="true">✳</div>
-		<div>
-			<p class="eyebrow">A note in the margin</p>
-			<h2 id="afterword-title">Not everything belongs on a shelf.</h2>
-			<p>The <a href={route('journal/')}>Journal</a> is for the things that don't fit neatly anywhere else: observations, discoveries, detours and unfinished thoughts.</p>
+
+		<div class="home-shelf-heading">
+			<div><p class="home-artboard__eyebrow">THE PERSONAL LIBRARY</p><h2>Choose where to wander.</h2></div>
+			<p>Six doors into the same curious life <span aria-hidden="true">↘</span></p>
 		</div>
+		<nav class="home-shelf" aria-label="Explore the website">
+			{volumes.map((volume) => (
+				<a class:list={['home-volume', 'home-volume--' + volume.colour]} href={route(volume.path)}>
+					<span class="home-volume__top"><span>{volume.number}</span><span aria-hidden="true">{volume.symbol}</span></span>
+					<span class="home-volume__title">{volume.title}</span>
+					<span class="home-volume__note">{volume.note}</span>
+					<span class="home-volume__arrow" aria-hidden="true">↗</span>
+				</a>
+			))}
+		</nav>
 	</section>
 </Layout>
-<script>
-	const bookLinks = document.querySelectorAll<HTMLAnchorElement>('[data-book-link]');
-	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	bookLinks.forEach((book) => {
-		book.addEventListener('click', (event) => {
-			const mouseEvent = event as MouseEvent;
-			if (mouseEvent.button !== 0 || mouseEvent.metaKey || mouseEvent.ctrlKey || mouseEvent.shiftKey || mouseEvent.altKey || reducedMotion.matches) return;
-			event.preventDefault();
-			book.dataset.opening = 'true';
-			window.setTimeout(() => window.location.assign(book.href), 220);
-		});
-	});
-</script>

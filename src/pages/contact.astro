@@ -1,26 +1,39 @@
 ---
-import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
+const profiles = [
+	{ name: 'LinkedIn', note: 'Professional connections', href: 'https://www.linkedin.com/in/hrishikesh-kamble-6966ab182/' },
+	{ name: 'Google Scholar', note: 'Publications and citations', href: 'https://scholar.google.hr/citations?user=2JO0JLcAAAAJ&hl=en' },
+	{ name: 'ResearchGate', note: 'Research profile', href: 'https://www.researchgate.net/profile/Hrishikesh-Kamble' },
+	{ name: 'ORCID', note: 'Researcher identifier', href: 'https://orcid.org/0009-0007-4093-9548' },
+];
 ---
 <Layout title="Contact" description="Contact Hrishikesh Camble for research, literary and general correspondence.">
-	<BookSpread kicker="The connection" title="Contact." lede="For research, collaborations, literary events, conversations or just to say hello.">
-		<div slot="left" class="book-prose">
-			<p>I'm glad to hear from people working on related research, organising literary events, sharing interesting ideas or simply wishing to connect.</p>
-			<p>For academic correspondence, the email address and research profiles below are the most direct route. For poetry and creative work, YouTube is also linked from the Poetry shelf.</p>
-		</div>
-		<div class="book-prose">
-			<p class="eyebrow">Correspondence</p>
-			<ul class="book-list book-list--contact">
-				<li><strong>Email</strong><a href="mailto:hrishikesh.kamble@irb.hr">hrishikesh.kamble@irb.hr</a></li>
-			</ul>
-			<hr />
-			<p class="eyebrow">Elsewhere online</p>
-			<div class="academic-links academic-links--stacked">
-				<a href="https://www.linkedin.com/in/hrishikesh-kamble-6966ab182/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-				<a href="https://www.researchgate.net/profile/Hrishikesh-Kamble" target="_blank" rel="noreferrer">ResearchGate <span aria-hidden="true">↗</span></a>
-				<a href="https://scholar.google.hr/citations?user=2JO0JLcAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>
-				<a href="https://orcid.org/0009-0007-4093-9548" target="_blank" rel="noreferrer">ORCID <span aria-hidden="true">↗</span></a>
+	<div class="contact-page shell">
+		<section class="contact-hero">
+			<div class="contact-hero__copy">
+				<p class="contact-kicker">A NOTE, A QUESTION, A CONVERSATION</p>
+				<h1>Good ideas begin <em>with hello.</em></h1>
+				<p>For research collaborations, literary events, shared readings, or a question sparked by something on this site.</p>
+				<a class="contact-email" href="mailto:hrishikesh.kamble@irb.hr"><span>WRITE TO ME</span><strong>hrishikesh.kamble@irb.hr</strong><b aria-hidden="true">↗</b></a>
 			</div>
-		</div>
-	</BookSpread>
+			<div class="contact-art" aria-hidden="true">
+				<div class="contact-art__orbit contact-art__orbit--one"></div>
+				<div class="contact-art__orbit contact-art__orbit--two"></div>
+				<span class="contact-art__word contact-art__word--one">नमस्कार</span>
+				<span class="contact-art__word contact-art__word--two" dir="rtl">سلام</span>
+				<span class="contact-art__word contact-art__word--three">HELLO</span>
+				<span class="contact-art__spark">✳</span>
+			</div>
+		</section>
+		<section class="contact-links" aria-labelledby="contact-links-title">
+			<div><p class="contact-kicker">AROUND THE WEB</p><h2 id="contact-links-title">Find me elsewhere.</h2></div>
+			<div class="contact-profile-grid">
+				{profiles.map((profile, index) => (
+					<a href={profile.href} target="_blank" rel="noreferrer" class:list={['contact-profile', 'contact-profile--' + (index + 1)]}>
+						<span>0{index + 1}</span><strong>{profile.name}</strong><small>{profile.note}</small><b aria-hidden="true">↗</b>
+					</a>
+				))}
+			</div>
+		</section>
+	</div>
 </Layout>

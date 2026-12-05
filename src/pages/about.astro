@@ -1,32 +1,37 @@
 ---
-import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 ---
-<Layout title="About" description="About Hrishikesh Camble, researcher, poet and curious mind; also known in official and academic records as Hrishikesh Kamble.">
-	<BookSpread kicker="The person behind the pages" title="About." lede="A researcher, a writer and a curious mind — with more than one way of looking at the world.">
-		<div slot="left" class="book-prose">
-			<p>I'm Hrishikesh Camble. By training, I'm an experimental physicist; outside the laboratory, I write poetry, follow philosophical questions and collect observations about ordinary life.</p>
-			<p>This website brings those interests together. It is part academic record, part creative archive and part notebook: a place that can grow as the work and the questions grow.</p>
-			<p>I like the precision that research demands, but I'm equally drawn to the ambiguity, emotion and surprise that language can hold.</p>
-			<figure class="profile-portrait">
-				<img src={base + 'images/hrishikesh-portrait.webp'} alt="Portrait of Hrishikesh outdoors in a historic courtyard" loading="lazy" width="1125" height="1500" />
-				<figcaption>A little outside the laboratory.</figcaption>
+<Layout title="About" description="Hrishikesh Camble — experimental physicist, Marathi and Urdu writer, and student of philosophy; also known in official records as Hrishikesh Kamble.">
+	<div class="about-page shell">
+		<section class="about-hero">
+			<div class="about-hero__copy">
+				<p class="about-kicker">THE PERSON BEHIND THE PAGES</p>
+				<h1>Between <em>light</em>, language and thought.</h1>
+				<p class="about-hero__lede">I am an experimental physicist, a Marathi and Urdu writer, and a student of philosophy. Different pursuits, one habit: curiosity.</p>
+				<div class="about-disciplines">
+					<a href={base + 'physics/'}><span>01</span> Physics <b>↗</b></a>
+					<a href={base + 'poetry/'}><span>02</span> Poetry <b>↗</b></a>
+					<a href={base + 'philosophy/'}><span>03</span> Philosophy <b>↗</b></a>
+				</div>
+			</div>
+			<figure class="about-hero__portrait">
+				<img src={base + 'images/hrishikesh-portrait.webp'} alt="Hrishikesh standing in a historic courtyard" width="1125" height="1500" fetchpriority="high" />
+				<figcaption>A life that does not fit in one frame.</figcaption>
 			</figure>
-		</div>
-		<div class="book-prose">
-			<p class="eyebrow">A note on the name</p>
-			<h2 class="book-prose__heading">Camble or Kamble?</h2>
-			<p>My official name is Hrishikesh Kamble. The other spelling began with a typo: before my first poetry performance, the organiser's social-media post introduced me as “Camble” instead of “Kamble”.</p>
-			<p>The mistake stuck. I began using Camble in personal spaces and, especially, around poetry performances and creative work. So you may come across both: <em>Kamble</em> in government and academic records, and <em>Camble</em> in much of my creative life.</p>
-			<hr />
-			<p class="eyebrow">A map of this site</p>
-			<ul class="book-list">
-				<li><strong>Physics</strong> — research, publications and academic work.</li>
-				<li><strong>Poetry</strong> — written poems, performances and recordings.</li>
-				<li><strong>Philosophy</strong> — questions, arguments and reflections.</li>
-				<li><strong>Journal</strong> — observations and everything that doesn't fit a single shelf.</li>
-			</ul>
-		</div>
-	</BookSpread>
+		</section>
+		<section class="about-lower">
+			<figure class="about-lower__photo">
+				<img src={base + 'images/sunset-portrait.webp'} alt="Hrishikesh outdoors beside the water at sunset" width="1200" height="900" loading="lazy" />
+				<figcaption>Somewhere between work and wondering.</figcaption>
+			</figure>
+			<article class="about-name-note">
+				<p class="about-kicker">A NOTE ON THE NAME</p>
+				<h2>Kamble <i>/</i> Camble.</h2>
+				<p>My official name is Hrishikesh Kamble. Before my first poetry performance, an organiser's social-media post introduced me with a typo: “Camble”.</p>
+				<p>The spelling stayed with me. I use <em>Kamble</em> in official and academic records, and <em>Camble</em> in much of my creative life.</p>
+				<a href={base + 'contact/'}>Get in touch <span aria-hidden="true">↗</span></a>
+			</article>
+		</section>
+	</div>
 </Layout>

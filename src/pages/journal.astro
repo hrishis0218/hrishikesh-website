@@ -1,31 +1,59 @@
 ---
 import { getCollection } from 'astro:content';
-import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const entries = (await getCollection('journal', ({ data }) => data.draft !== true))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const shelves = [
+	{ number: '01', title: 'Field notes', note: 'Small observations from everyday life', colour: 'field', symbol: '⌁' },
+	{ number: '02', title: 'Reading notes', note: 'Books, ideas and lines worth keeping', colour: 'reading', symbol: '▤' },
+	{ number: '03', title: 'Elsewhere', note: 'Places, people and journeys', colour: 'elsewhere', symbol: '↗' },
+];
 ---
-<Layout title="Journal" description="A personal journal of observations, reading notes, travel writing and ideas by Hrishikesh Camble.">
-	<BookSpread kicker="The ongoing" title="Journal." lede="A running record of things read, noticed, made, questioned and remembered.">
-		<div slot="left" class="book-prose">
-			<p>The Journal is the least specialised shelf in this library. It can hold a travel note, a reading list, a personal essay, a small discovery or a thought that doesn't belong neatly under physics, poetry or philosophy.</p>
-			<p>Entries are organised chronologically, with their own titles, dates and optional descriptions.</p>
-		</div>
-		<div class="book-prose">
-			<p class="eyebrow">The archive</p>
-			<h2 class="book-prose__heading">Notes from the margins.</h2>
+<Layout title="Journal" description="Observations, reading notes, travel writing and ideas by Hrishikesh Camble.">
+	<div class="journal-page shell">
+		<header class="journal-hero">
+			<div class="journal-hero__copy">
+				<p class="journal-kicker">THE OPEN NOTEBOOK</p>
+				<h1>Things noticed <em>along the way.</em></h1>
+				<p>A place for the details that don't belong to one discipline: a journey, a conversation, a book, or a passing thought worth holding on to.</p>
+			</div>
+			<figure class="journal-hero__image">
+				<img src={base + 'images/outside-zagreb.webp'} alt="A moment outdoors away from the laboratory and stage" loading="eager" />
+				<figcaption>THE WORLD, BETWEEN THE PAGES</figcaption>
+			</figure>
+		</header>
+		<section class="journal-shelves" aria-label="Notebook themes">
+			{shelves.map((shelf) => (
+				<article class:list={['journal-shelf', 'journal-shelf--' + shelf.colour]}>
+					<span class="journal-shelf__number">{shelf.number} <b aria-hidden="true">{shelf.symbol}</b></span>
+					<h2>{shelf.title}</h2>
+					<p>{shelf.note}</p>
+				</article>
+			))}
+		</section>
+		<section class="journal-archive" aria-labelledby="journal-archive-title">
+			<div class="journal-section-heading">
+				<div><p class="journal-kicker">THE ARCHIVE</p><h2 id="journal-archive-title">Notes from the margins.</h2></div>
+				<p>{entries.length} entries</p>
+			</div>
 			{entries.length ? (
-				<ul class="content-list">
-					{entries.map((entry) => (
-						<li class="content-list__item">
-							<a href={base + 'journal/' + entry.id + '/'}>{entry.data.title}</a>
+				<div class="journal-entry-grid">
+					{entries.map((entry, index) => (
+						<a class:list={['journal-entry-card', 'journal-entry-card--' + ((index % 4) + 1)]} href={base + 'journal/' + entry.id + '/'}>
 							<time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+							<h3>{entry.data.title}</h3>
 							{entry.data.description && <p>{entry.data.description}</p>}
-						</li>
+							<b>READ NOTE ↗</b>
+						</a>
 					))}
-				</ul>
-			) : <p class="placeholder">The journal is ready for its first entry.</p>}
-		</div>
-	</BookSpread>
+				</div>
+			) : (
+				<div class="journal-empty">
+					<span aria-hidden="true">✳</span>
+					<div><h3>The notebook is open.</h3><p>The first entry will find its place here. Until then, this page is a quiet space for what comes next.</p></div>
+				</div>
+			)}
+		</section>
+	</div>
 </Layout>

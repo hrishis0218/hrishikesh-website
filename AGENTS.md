@@ -19,7 +19,7 @@ Personal website combining academic/research work and creative writing. The owne
 
 Planned sections: Home, About, Physics / Research, Poetry, Philosophy, Journal and Contact.
 
-Design direction: editorial, literary and minimalist; warm ivory, charcoal and muted accent colours. Fast, lightweight, mobile-first and readable on desktop and phones. Avoid heavy graphics, gratuitous animation, visual clutter and unnecessary dependencies. The owner is the final design decision-maker; discuss material changes in information architecture or visual direction before implementing them.
+Design direction: expressive editorial identity rather than a monochrome book template. Use a confident palette (teal, coral, saffron, plum, lavender, sky blue), original photographs supplied by the owner, and distinct visual languages for physics, poetry and philosophy. Put signature content and navigation high on each page; avoid oversized name-only intros, long preambles, repetitive text-only layouts, generic media blocks and speculative scientific illustrations. Keep typography literary and readable, preserve Devanagari/Urdu script fidelity and stanza structure, support RTL, remain responsive and accessible, and respect reduced-motion preferences. The owner is the final design decision-maker.
 
 ## Existing architecture
 
@@ -44,9 +44,9 @@ Use `import.meta.env.BASE_URL` for internal route construction and public assets
 - CSS is organised in cascade layers: reset, base, components, pages, utilities.
 - Reduced-motion preferences are respected.
 - Routes include Home, About, Physics, Poetry, Philosophy, Journal, Contact and the legacy `/research/` route.
-- The homepage uses six CSS-drawn book spines linking to the six main sections. Interior destinations use a reusable two-page reading layout.
+- The homepage uses a photo-led identity collage and six colourful section-cover links visible near the top. Some older sections may still use the reusable two-page reading layout; redesign pages when the owner requests a stronger visual identity.
 - Keep the books as ordinary semantic links; direct URLs and crawlable content are important.
-- Devanagari poetry typography is supported with Noto Serif Devanagari; UI uses Noto Sans Devanagari where appropriate.
+- Devanagari poetry typography is supported with Noto Serif Devanagari; Noto Nastaliq Urdu is loaded for Urdu/Arabic script where appropriate. Preserve original lines, stanzas and right-to-left direction.
 
 ## Content and factuality rules
 
@@ -146,3 +146,15 @@ Do not claim these commands were run unless an execution environment actually ra
 - Retained two title-only notes (`यादों की बारात` and `मैं एक नज़्म हु`) as unpublished drafts because their source files contain no poem body.
 - Updated the Poetry introduction and poem detail date label.
 - Awaiting build and deployment verification.
+
+
+### 2026-12-05 — Rebuild the visual identity around writing, physics and ideas
+
+- Replaced the text-heavy homepage opening with a compact three-part identity, supplied photography, and six colourful section links near the top of the page.
+- Rebuilt Poetry as a visible collection of individual poem cards, clear video features with meaningful titles, and a gallery using the owner's supplied photographs. Original poem text remains unchanged; archive dates are notebook timestamps, not publication dates.
+- Reworked About and Philosophy with distinct photo-led and question-led visual systems, reducing long introductory copy.
+- Rebuilt Journal and Contact with independent notebook and correspondence layouts so the full site no longer repeats a single book-spread template.
+- Replaced the previous generic research graphic with a labelled conceptual cross-section: Ag silver film on top, TiO₂ dielectric beneath, and glass substrate below. The graphic is explicitly marked not to scale.
+- Added Noto Nastaliq Urdu and RTL poem presentation alongside existing Devanagari support.
+- Added responsive layouts and reduced-motion fallbacks for the new visual components.
+- Build and deployment status: to be verified by the GitHub Actions run for this commit.

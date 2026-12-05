@@ -1,41 +1,60 @@
 ---
 import { getCollection } from 'astro:content';
-import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const entries = (await getCollection('philosophy', ({ data }) => data.draft !== true))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const themes = [
+	{ number: '01', title: 'The self', note: 'Existence, identity and meaning', symbol: '∞' },
+	{ number: '02', title: 'The good', note: 'Ethics, society and politics', symbol: '↔' },
+	{ number: '03', title: 'Indian thought', note: 'Traditions, debates and schools', symbol: 'ॐ' },
+	{ number: '04', title: 'The thinkers', note: 'Books, arguments and intellectual histories', symbol: '◇' },
+	{ number: '05', title: 'The everyday', note: 'Questions hiding in ordinary life', symbol: '?' },
+];
 ---
-<Layout title="Philosophy" description="Short philosophical writings, essays and reflections by Hrishikesh Camble.">
-	<BookSpread kicker="The questions" title="Philosophy." lede="A place for questions that keep unfolding, and thoughts that are still finding their shape.">
-		<div slot="left" class="book-prose">
-			<p>This section is for short pieces of thinking: reflections, questions, arguments and notes that emerge from reading, conversation and the experience of living.</p>
-			<p>Some may begin with a philosopher or a book; others may begin with an everyday observation that refuses to remain ordinary.</p>
-			<p>The aim is not to present a finished philosophy, but to make room for inquiry and to follow ideas carefully.</p>
-		</div>
-		<div class="book-prose">
-			<p class="eyebrow">Writing archive</p>
-			<h2 class="book-prose__heading">Essays and reflections.</h2>
+<Layout title="Philosophy" description="Questions, reading notes and philosophical reflections by Hrishikesh Camble.">
+	<div class="philosophy-page shell">
+		<header class="philosophy-hero">
+			<div class="philosophy-hero__copy">
+				<p class="philosophy-kicker">THE LIFE OF THE MIND</p>
+				<h1>Learning to ask <em>better questions.</em></h1>
+				<p>Philosophy is the space where curiosity slows down, turns around, and looks more carefully.</p>
+				<div class="philosophy-hero__languages"><span>क्यों?</span><span>का?</span><span dir="rtl">کیوں؟</span></div>
+			</div>
+			<div class="philosophy-question-art" aria-hidden="true">
+				<span class="philosophy-question-art__ring"></span>
+				<span class="philosophy-question-art__word philosophy-question-art__word--one">WHY?</span>
+				<span class="philosophy-question-art__word philosophy-question-art__word--two">WHO?</span>
+				<span class="philosophy-question-art__word philosophy-question-art__word--three">WHAT IS REAL?</span>
+				<span class="philosophy-question-art__spark">✳</span>
+			</div>
+		</header>
+
+		<section class="philosophy-themes" aria-labelledby="philosophy-themes-title">
+			<div class="philosophy-section-heading">
+				<div><p class="philosophy-kicker">QUESTIONS I RETURN TO</p><h2 id="philosophy-themes-title">A few open threads.</h2></div>
+				<p>Not a doctrine. A work in progress.</p>
+			</div>
+			<div class="philosophy-theme-grid">
+				{themes.map((theme, index) => (
+					<article class:list={['philosophy-theme', 'philosophy-theme--' + (index + 1)]}>
+						<div><span>{theme.number}</span><span class="philosophy-theme__symbol">{theme.symbol}</span></div>
+						<h3>{theme.title}</h3>
+						<p>{theme.note}</p>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="philosophy-writing" aria-labelledby="philosophy-writing-title">
+			<div><p class="philosophy-kicker">NOTES IN PROGRESS</p><h2 id="philosophy-writing-title">Essays & reflections.</h2></div>
 			{entries.length ? (
-				<ul class="content-list">
+				<ul class="philosophy-entry-list">
 					{entries.map((entry) => (
-						<li class="content-list__item">
-							<a href={base + 'philosophy/' + entry.id + '/'}>{entry.data.title}</a>
-							<time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
-							{entry.data.description && <p>{entry.data.description}</p>}
-						</li>
+						<li><a href={base + 'philosophy/' + entry.id + '/'}>{entry.data.title}<span aria-hidden="true">↗</span></a><time datetime={entry.data.date.toISOString()}>{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></li>
 					))}
 				</ul>
-			) : <p class="placeholder">The first reflections will appear here as they are written.</p>}
-			<hr />
-			<p class="eyebrow">Recurring questions</p>
-			<ul class="book-list">
-				<li>Existence, meaning and the self</li>
-				<li>Ethics, society and politics</li>
-				<li>Indian philosophical traditions</li>
-				<li>Books, thinkers and intellectual histories</li>
-				<li>Questions from everyday life</li>
-			</ul>
-		</div>
-	</BookSpread>
+			) : <p class="philosophy-writing__note">The first reflections are still taking shape. This space is ready when they are.</p>}
+		</section>
+	</div>
 </Layout>

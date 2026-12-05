@@ -2,112 +2,98 @@
 import Layout from '../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
 const profiles = [
-	{ label: 'Google Scholar', href: 'https://scholar.google.hr/citations?user=2JO0JLcAAAAJ&hl=en', mark: '↗' },
-	{ label: 'ORCID', href: 'https://orcid.org/0009-0007-4093-9548', mark: '↗' },
-	{ label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Hrishikesh-Kamble', mark: '↗' },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/hrishikesh-kamble-6966ab182/', mark: '↗' },
+	{ label: 'Google Scholar', href: 'https://scholar.google.hr/citations?user=2JO0JLcAAAAJ&hl=en' },
+	{ label: 'ORCID', href: 'https://orcid.org/0009-0007-4093-9548' },
+	{ label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Hrishikesh-Kamble' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/hrishikesh-kamble-6966ab182/' },
 ];
 const interests = [
-	{ number: '01', title: 'Thin-film optics', text: 'How morphology, continuity and near-percolation shape the optical response of metal films.', symbol: 'layers' },
-	{ number: '02', title: 'Ion diffusion', text: 'Following metal redistribution and solid-state ion exchange as thin-film stacks transform.', symbol: 'diffusion' },
-	{ number: '03', title: 'Field-driven change', text: 'Exploring electric-field-assisted structural modification in dielectric and metal–dielectric layers.', symbol: 'field' },
+	{ number: '01', title: 'Film morphology', text: 'Continuity, islands and near-percolation — and what they do to optical response.' },
+	{ number: '02', title: 'Ion diffusion', text: 'Silver redistribution and structural change in Ag/TiO₂/glass systems.' },
+	{ number: '03', title: 'Electric fields', text: 'Field-assisted modification of dielectric films and their optical properties.' },
 ];
 const methods = ['Spectroscopic ellipsometry', 'WVASE32 modelling', 'FTIR', 'Raman spectroscopy', 'SEM', 'SIMS interpretation', 'Thermal annealing', 'Electric-field treatments'];
 ---
-<Layout title="Research" description="Research in thin-film optics, metal–dielectric systems, ion diffusion and infrared optical properties by Hrishikesh Kamble.">
+<Layout title="Physics" description="Experimental research in thin-film optics, Ag/TiO₂ systems, ion diffusion and infrared optical properties by Hrishikesh Kamble.">
 	<div class="research-page shell">
 		<section class="research-hero" aria-labelledby="research-title">
 			<div class="research-hero__copy">
-				<p class="research-eyebrow"><span class="research-eyebrow__dot"></span> RESEARCH · THIN-FILM OPTICS</p>
-				<h1 id="research-title">Where structure <em>shapes light.</em></h1>
-				<p class="research-hero__lede">I study how thin films change the way light behaves — and how heat, electric fields and material morphology can be used to tune that response.</p>
+				<p class="research-eyebrow"><span class="research-eyebrow__dot"></span> EXPERIMENTAL PHYSICS · THIN-FILM OPTICS</p>
+				<h1 id="research-title">Following light through <em>changing materials.</em></h1>
+				<p class="research-hero__lede">I study how heat and electric fields reshape metal–dielectric films — and how those changes alter infrared optical losses.</p>
 				<div class="research-hero__tags">
-					<span>Experimental physics</span>
-					<span>Metal–dielectric films</span>
+					<span>Ag / TiO₂ systems</span>
 					<span>Infrared optics</span>
+					<span>Material morphology</span>
 				</div>
 				<div class="research-hero__actions">
-					<a class="research-button research-button--primary" href={base + 'cv/'} >View full academic CV <span aria-hidden="true">↓</span></a>
-					<a class="research-text-link" href="#research-focus">Explore research <span aria-hidden="true">↘</span></a>
+					<a class="research-button research-button--primary" href={base + 'cv/'}>Academic CV <span aria-hidden="true">↗</span></a>
+					<a class="research-text-link" href="#research-focus">Research questions <span aria-hidden="true">↓</span></a>
 				</div>
 			</div>
-			<figure class="research-visual" aria-label="Scientific illustration of light interacting with a layered metal and dielectric thin film">
-				<div class="research-visual__topline"><span>LIGHT / MATTER</span><span>SCHEMATIC 01</span></div>
-				<svg class="research-visual__svg" viewBox="0 0 560 430" role="img" aria-labelledby="film-visual-title film-visual-desc">
-					<title id="film-visual-title">Light interacting with a thin-film stack</title>
-					<desc id="film-visual-desc">A wave of light approaches a layered material. Small particles move through the metal and dielectric layers above a glass substrate.</desc>
+			<figure class="research-visual" aria-label="Conceptual cross-section of an Ag film on TiO2 dielectric over a glass substrate">
+				<div class="research-visual__topline"><span>LIGHT / MATTER</span><span>AG / TiO₂ / GLASS</span></div>
+				<svg class="research-visual__svg" viewBox="0 0 600 470" role="img" aria-labelledby="film-visual-title film-visual-desc">
+					<title id="film-visual-title">Ag film, TiO₂ dielectric and glass substrate</title>
+					<desc id="film-visual-desc">A conceptual cross-section with a silver film on top, a titanium dioxide dielectric layer beneath it and a glass substrate at the bottom. A light ray reflects from the surface, and small silver particles illustrate redistribution into the dielectric. The drawing is not to scale.</desc>
 					<defs>
-						<linearGradient id="film-metal" x1="0" x2="1" y1="0" y2="1">
-							<stop offset="0" stop-color="#f0c894" />
-							<stop offset=".45" stop-color="#a97a57" />
-							<stop offset="1" stop-color="#684c43" />
+						<linearGradient id="film-silver" x1="0" x2="1" y1="0" y2="1">
+							<stop offset="0" stop-color="#f8dba4" />
+							<stop offset=".48" stop-color="#c1b9a7" />
+							<stop offset="1" stop-color="#8f9da3" />
 						</linearGradient>
-						<linearGradient id="film-dielectric" x1="0" x2="1" y1="0" y2="1">
-							<stop offset="0" stop-color="#4f8d91" stop-opacity=".85" />
-							<stop offset="1" stop-color="#27535c" stop-opacity=".35" />
+						<linearGradient id="film-titania" x1="0" x2="1" y1="0" y2="1">
+							<stop offset="0" stop-color="#48a6a4" />
+							<stop offset="1" stop-color="#245b71" />
 						</linearGradient>
 						<linearGradient id="film-glass" x1="0" x2="1" y1="0" y2="1">
-							<stop offset="0" stop-color="#d7e8d9" stop-opacity=".35" />
-							<stop offset="1" stop-color="#75a6a0" stop-opacity=".08" />
+							<stop offset="0" stop-color="#b9d8d1" stop-opacity=".85" />
+							<stop offset="1" stop-color="#668c9b" stop-opacity=".48" />
 						</linearGradient>
-						<radialGradient id="film-glow">
-							<stop offset="0" stop-color="#e4b97b" stop-opacity=".35" />
-							<stop offset="1" stop-color="#e4b97b" stop-opacity="0" />
-						</radialGradient>
-						<pattern id="film-grid" width="32" height="32" patternUnits="userSpaceOnUse">
-							<path d="M32 0H0V32" fill="none" stroke="#d7e5df" stroke-opacity=".08" stroke-width="1" />
+						<pattern id="film-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+							<path d="M30 0H0V30" fill="none" stroke="#d7e5df" stroke-opacity=".08" />
 						</pattern>
 					</defs>
-					<rect x="0" y="0" width="560" height="430" rx="8" fill="url(#film-grid)" />
-					<circle cx="340" cy="170" r="172" fill="url(#film-glow)" />
-					<g class="research-visual__rays" fill="none" stroke="#e9c38b" stroke-linecap="round">
-						<path d="M28 66 C105 13 175 122 248 72 S372 39 520 91" stroke-width="2.4" />
-						<path d="M28 88 C105 35 175 144 248 94 S372 61 520 113" stroke-width="1.1" stroke-opacity=".42" />
-						<path d="M28 110 C105 57 175 166 248 116 S372 83 520 135" stroke-width="1.1" stroke-opacity=".25" />
+					<rect x="0" y="0" width="600" height="470" rx="8" fill="url(#film-grid)" />
+					<g fill="#e8c58f" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
+						<text x="54" y="38">INCIDENT LIGHT</text>
+						<text x="392" y="38">REFLECTED FIELD</text>
 					</g>
-					<g class="research-visual__incident">
-						<path d="M115 145 L257 226" stroke="#f1d4a9" stroke-width="1.5" stroke-dasharray="5 7" />
-						<path d="M248 219 L257 226 L246 229" fill="none" stroke="#f1d4a9" stroke-width="1.5" />
+					<g class="research-visual__rays" fill="none" stroke="#f0c98e" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M82 61 C130 28 174 31 208 75 S257 151 298 215" stroke-width="2.6" />
+						<path d="M298 215 C347 164 390 100 438 74 S511 44 543 67" stroke-width="2.2" stroke-dasharray="11 8" />
 					</g>
-					<g transform="translate(78 228)">
-						<path d="M0 25 L332 0 L472 54 L137 82 Z" fill="#192d32" stroke="#86a8a0" stroke-opacity=".45" />
-						<path d="M0 25 L137 82 L137 145 L0 88 Z" fill="#24434a" stroke="#86a8a0" stroke-opacity=".35" />
-						<path d="M137 82 L472 54 L472 117 L137 145 Z" fill="url(#film-glass)" stroke="#b3d2c4" stroke-opacity=".45" />
-						<path d="M0 13 L332 -12 L472 42 L137 70 Z" fill="url(#film-dielectric)" stroke="#8ac4bc" stroke-opacity=".8" />
-						<path d="M0 2 L332 -23 L472 31 L137 59 Z" fill="url(#film-metal)" stroke="#e1bd8c" stroke-opacity=".8" />
-						<path d="M25 0 L89 -5 L225 47 L161 52 Z" fill="#e1bd8c" opacity=".8" />
-						<path d="M114 -7 L150 -10 L285 40 L249 43 Z" fill="#d2a777" opacity=".45" />
-						<path d="M208 -14 L240 -17 L376 35 L344 38 Z" fill="#e6c99c" opacity=".65" />
-						<path d="M284 -20 L318 -23 L451 25 L417 29 Z" fill="#b68e67" opacity=".65" />
-						<g fill="#e8c38d">
-							<circle class="research-visual__particle p1" cx="105" cy="28" r="4" />
-							<circle class="research-visual__particle p2" cx="200" cy="15" r="3" />
-							<circle class="research-visual__particle p3" cx="304" cy="5" r="4" />
-							<circle class="research-visual__particle p4" cx="365" cy="32" r="3" />
-							<circle class="research-visual__particle p5" cx="245" cy="84" r="3" />
+					<path d="M82 61 L298 215 L438 74" fill="none" stroke="#f0c98e" stroke-opacity=".45" stroke-width="1" stroke-dasharray="3 8" />
+					<circle cx="298" cy="215" r="7" fill="#f3d9ae" stroke="#f8ecd5" stroke-width="2" />
+					<g transform="translate(65 250)">
+						<rect x="0" y="0" width="470" height="43" rx="4" fill="url(#film-silver)" stroke="#f7e5c4" stroke-width="1.2" />
+						<path d="M12 9 H458" stroke="#fff4dd" stroke-opacity=".48" stroke-width="1" />
+						<text x="20" y="27" fill="#26353b" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">Ag · SILVER FILM</text>
+
+						<rect x="0" y="43" width="470" height="82" fill="url(#film-titania)" stroke="#79c9c0" stroke-width="1" />
+						<path d="M0 72 H470 M0 98 H470" stroke="#c7eeea" stroke-opacity=".12" stroke-dasharray="3 7" />
+						<g fill="#eed1a1">
+							<circle class="research-visual__particle p1" cx="118" cy="61" r="4.5" />
+							<circle class="research-visual__particle p2" cx="194" cy="83" r="3.5" />
+							<circle class="research-visual__particle p3" cx="282" cy="66" r="4" />
+							<circle class="research-visual__particle p4" cx="368" cy="96" r="3.5" />
 						</g>
-						<g fill="none" stroke="#e9c38b" stroke-opacity=".8" stroke-width="1.3">
-							<path d="M100 18 Q106 35 114 48" stroke-dasharray="3 4" />
-							<path d="M304 -5 Q300 16 293 29" stroke-dasharray="3 4" />
-							<path d="M365 20 Q357 42 345 55" stroke-dasharray="3 4" />
+						<g fill="none" stroke="#f2d6a7" stroke-width="1.5" stroke-dasharray="3 5">
+							<path d="M118 48 V70 M112 64 L118 70 L124 64" />
+							<path d="M282 48 V78 M276 72 L282 78 L288 72" />
 						</g>
-						<g fill="#d4e5dc" font-family="Arial, sans-serif" font-size="9" letter-spacing="2">
-							<text x="12" y="106">Ag / METAL</text>
-							<text x="12" y="128">DIELECTRIC</text>
-							<text x="352" y="103">GLASS SUBSTRATE</text>
-						</g>
+						<text x="20" y="111" fill="#e1f1ed" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">TiO₂ · DIELECTRIC</text>
+						<text x="330" y="111" fill="#d2e7e1" font-family="Arial, sans-serif" font-size="9" letter-spacing="1.5">Ag REDISTRIBUTION</text>
+
+						<rect x="0" y="125" width="470" height="53" rx="4" fill="url(#film-glass)" stroke="#a9d0c8" stroke-opacity=".8" />
+						<path d="M12 142 H458" stroke="#e6f4ef" stroke-opacity=".18" />
+						<text x="20" y="158" fill="#193a43" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">GLASS SUBSTRATE</text>
 					</g>
-					<g class="research-visual__orbit" fill="none" stroke="#9bc7b9" stroke-opacity=".32">
-						<ellipse cx="355" cy="191" rx="150" ry="37" transform="rotate(-16 355 191)" stroke-dasharray="3 8" />
-						<ellipse cx="355" cy="191" rx="178" ry="53" transform="rotate(-16 355 191)" stroke-dasharray="1 11" />
-					</g>
-					<g fill="#d5e5dc" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
-						<text x="24" y="392">MORPHOLOGY</text>
-						<text x="220" y="392">ION MOVEMENT</text>
-						<text x="420" y="392">OPTICAL LOSS</text>
+					<g fill="#d2e5df" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
+						<text x="65" y="454">CONCEPTUAL CROSS-SECTION · NOT TO SCALE</text>
 					</g>
 				</svg>
-				<figcaption><span>01 — Conceptual thin-film stack</span><span>Ag / dielectric / glass</span></figcaption>
+				<figcaption><span>Silver film above the dielectric</span><span>Glass below</span></figcaption>
 			</figure>
 			<div class="research-hero__foot">
 				<span>Hrishikesh Kamble</span>
@@ -115,21 +101,21 @@ const methods = ['Spectroscopic ellipsometry', 'WVASE32 modelling', 'FTIR', 'Ram
 			</div>
 		</section>
 
-		<section class="research-quickfacts" aria-label="Research profile at a glance">
-			<div><span class="research-quickfacts__label">Research field</span><strong>Experimental optics</strong></div>
-			<div><span class="research-quickfacts__label">Current focus</span><strong>Infrared thin films</strong></div>
+		<section class="research-quickfacts" aria-label="Research at a glance">
+			<div><span class="research-quickfacts__label">Field</span><strong>Experimental optics</strong></div>
+			<div><span class="research-quickfacts__label">Material system</span><strong>Ag / TiO₂ films</strong></div>
 			<div><span class="research-quickfacts__label">Doctoral status</span><strong>Thesis submitted</strong></div>
 		</section>
 
 		<section class="research-section" id="research-focus" aria-labelledby="research-focus-title">
 			<div class="research-section__heading">
 				<div><p class="research-kicker">01 / WHAT I STUDY</p><h2 id="research-focus-title">Three connected questions.</h2></div>
-				<p>My work sits at the intersection of material structure, processing and optical response.</p>
+				<p>Structure, processing and the optical response of thin films.</p>
 			</div>
 			<div class="research-focus-grid">
 				{interests.map((item) => (
 					<article class="research-focus-card">
-						<div class="research-focus-card__top"><span>{item.number}</span><span class="research-focus-card__symbol" aria-hidden="true">{item.symbol === 'layers' ? '▤' : item.symbol === 'diffusion' ? '◌' : '⌁'}</span></div>
+						<div class="research-focus-card__top"><span>{item.number}</span><span class="research-focus-card__symbol" aria-hidden="true">{item.number === '01' ? '▤' : item.number === '02' ? '◌' : '⌁'}</span></div>
 						<h3>{item.title}</h3>
 						<p>{item.text}</p>
 						<div class="research-focus-card__rule"></div>
@@ -139,7 +125,7 @@ const methods = ['Spectroscopic ellipsometry', 'WVASE32 modelling', 'FTIR', 'Ram
 		</section>
 
 		<section class="research-feature" aria-labelledby="research-paper-title">
-			<div class="research-feature__label"><span class="research-kicker">02 / SELECTED WORK</span><span class="research-feature__year">2025 · FIRST-AUTHOR PAPER</span></div>
+			<div class="research-feature__label"><span class="research-kicker">02 / SELECTED WORK</span><span class="research-feature__year">2025 · FIRST AUTHOR</span></div>
 			<div class="research-feature__body">
 				<p class="research-feature__journal">Optical Materials</p>
 				<h2 id="research-paper-title">Tuning the optical properties of Ag layers in the infrared region via thermally induced ion diffusion.</h2>
@@ -149,30 +135,23 @@ const methods = ['Spectroscopic ellipsometry', 'WVASE32 modelling', 'FTIR', 'Ram
 			<div class="research-feature__index" aria-hidden="true">01</div>
 		</section>
 
-		<section class="research-section research-section--methods" aria-labelledby="methods-title">
-			<div class="research-section__heading">
-				<div><p class="research-kicker">03 / HOW I WORK</p><h2 id="methods-title">From measurement to material insight.</h2></div>
-				<p>A combination of optical spectroscopy and complementary structural characterisation.</p>
-			</div>
-			<div class="research-methods">
-				{methods.map((method, index) => <span class="research-method" style={'--method-index:' + index}>{method}</span>)}
-			</div>
+		<section class="research-methods-band" aria-labelledby="methods-title">
+			<div><p class="research-kicker">03 / HOW I WORK</p><h2 id="methods-title">From measurement to insight.</h2></div>
+			<div class="research-methods">{methods.map((method) => <span class="research-method">{method}</span>)}</div>
 		</section>
 
 		<section class="research-bottom">
 			<div class="research-current">
-				<p class="research-kicker">CURRENT RESEARCH</p>
+				<p class="research-kicker">CURRENT PROJECT</p>
 				<h2>Metal composites for ultra-thin infrared coatings.</h2>
-				<p>Research Assistant at the Ruđer Bošković Institute, Zagreb. Project: <strong>METACUC</strong>.</p>
+				<p>METACUC · Ruđer Bošković Institute, Zagreb.</p>
 				<div class="research-current__status"><span></span> PhD thesis submitted · University of Zagreb</div>
 			</div>
 			<div class="research-connect">
 				<p class="research-kicker">ELSEWHERE</p>
 				<h2>Research beyond this page.</h2>
-				<div class="research-profile-links">
-					{profiles.map((profile) => <a href={profile.href} target="_blank" rel="noreferrer">{profile.label}<span aria-hidden="true">{profile.mark}</span></a>)}
-				</div>
-				<a class="research-cv-link" href={base + 'cv/'} >View complete academic record <span aria-hidden="true">↓</span></a>
+				<div class="research-profile-links">{profiles.map((profile) => <a href={profile.href} target="_blank" rel="noreferrer">{profile.label}<span aria-hidden="true">↗</span></a>)}</div>
+				<a class="research-cv-link" href={base + 'cv/'}>View full academic CV <span aria-hidden="true">↗</span></a>
 			</div>
 		</section>
 	</div>

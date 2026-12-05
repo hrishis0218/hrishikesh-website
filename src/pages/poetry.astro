@@ -1,66 +1,111 @@
 ---
 import { getCollection } from 'astro:content';
-import BookSpread from '../components/BookSpread.astro';
 import Layout from '../layouts/Layout.astro';
+
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const route = (path: string) => base + path;
 const poems = (await getCollection('poems', ({ data }) => data.draft !== true))
 	.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const preview = (body: string) => {
+	const firstBlock = (body ?? '').trim().split(/\r?\n\s*\r?\n/)[0] ?? '';
+	return firstBlock.split(/\r?\n/).slice(0, 2).join('\n').trim();
+};
 const videos = [
-	{ id: 'Sfl3BbEeLGw', title: 'Performance recording', note: 'A poetry performance recording' },
-	{ id: 'KzZ996YuZkc', title: 'My first performance', note: 'The first poetry performance' },
-	{ id: 'QzPgMCnB8v4', title: 'Dastaan-e-Tareef', note: 'Dastaan-e-Tareef · HRISHI CAMBLE · inkStation' },
+	{ id: 'Sfl3BbEeLGw', title: 'Jaani', host: 'Awaken Words', note: 'A spoken-word performance' },
+	{ id: 'KzZ996YuZkc', title: 'Shayari ki Kitaab', host: 'TheQuillCompany', note: 'A poetry performance' },
+	{ id: 'QzPgMCnB8v4', title: 'Dastaan-e-Tareef', host: 'inkStation', note: 'A poetry performance' },
 ];
 const photographs = [
 	{ file: 'images/mic-portrait.webp', alt: 'Hrishikesh at a microphone in front of an event backdrop', caption: 'At the microphone' },
+	{ file: 'images/poetry-orange-performance.webp', alt: 'Hrishikesh reading poetry on stage in an orange kurta', caption: 'A reading on stage' },
 	{ file: 'images/panel-discussion.webp', alt: 'Hrishikesh taking part in a seated discussion before an audience', caption: 'In conversation' },
+	{ file: 'images/poetry-speaking.webp', alt: 'Hrishikesh speaking into a microphone at a poetry event', caption: 'Words spoken aloud' },
+	{ file: 'images/poetry-panel-wide.webp', alt: 'Hrishikesh in a discussion with an audience', caption: 'A room full of ideas' },
+	{ file: 'images/poetry-panel-seated.webp', alt: 'Hrishikesh seated on stage during a discussion', caption: 'Listening, then speaking' },
+	{ file: 'images/poetry-stage-close.webp', alt: 'Hrishikesh holding a microphone during a reading', caption: 'The stage' },
+	{ file: 'images/poetry-community.webp', alt: 'A group photograph with fellow participants after an event', caption: 'The people around the words' },
+	{ file: 'images/sunset-portrait.webp', alt: 'Hrishikesh smiling outdoors beside the water at sunset', caption: 'A pause between pages' },
+	{ file: 'images/outside-zagreb.webp', alt: 'Hrishikesh outdoors on a sunny day', caption: 'Away from the stage' },
 ];
+const languageName = (code: string) => code === 'mr' ? 'Marathi' : code === 'hi' ? 'Hindi' : code === 'ur' ? 'Urdu' : code;
 ---
-<Layout title="Poetry" description="Written poems, spoken-word performances and event photographs by Hrishikesh Camble.">
-	<BookSpread kicker="The expression" title="Poetry." lede="Words on a page, words spoken aloud, and the moments in which they find an audience.">
-		<div slot="left" class="book-prose">
-			<p>This is a reading room for written poems and performances. Some work belongs on the page; some is meant to be heard, carried by a voice and shared in a room.</p>
-			<p>The poems are presented in the languages and scripts in which they were written. Devanagari uses a dedicated literary typeface, with original line breaks and stanza spacing preserved.</p>
-			<hr />
-			<p class="eyebrow">Written work</p>
-			<h2 class="book-prose__heading">The poems.</h2>
-			{poems.length ? (
-				<ul class="content-list">
-					{poems.map((poem) => (
-						<li class="content-list__item">
-							<a href={base + 'poetry/' + poem.id + '/'}>{poem.data.title}</a>
-							<time datetime={poem.data.date.toISOString()}>{poem.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
-							{poem.data.description && <p>{poem.data.description}</p>}
-						</li>
-					))}
-				</ul>
-			) : <p class="placeholder">The written collection is being prepared. The performance archive below is the first part of this shelf.</p>}
-		</div>
-		<div class="book-prose">
-			<p class="eyebrow">Watch and listen</p>
-			<h2 class="book-prose__heading">Performances.</h2>
-			<div class="video-grid">
-				{videos.map((video) => (
-					<article class="video-card">
-						<div class="video-frame">
-							<iframe src={'https://www.youtube-nocookie.com/embed/' + video.id} title={video.title + ' by Hrishikesh Camble'} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<Layout title="Poetry" description="Marathi, Hindi and Urdu writing, spoken-word performances and photographs by Hrishikesh Camble.">
+	<div class="poetry-page shell">
+		<header class="poetry-hero">
+			<div class="poetry-hero__copy">
+				<p class="poetry-kicker">THE WRITTEN WORD · THE SPOKEN WORD</p>
+				<h1>Poetry<span lang="mr">कविता</span><span lang="ur" dir="rtl">شاعری</span></h1>
+				<p>Marathi, Hindi and Urdu — words on a page, words carried by a voice, and moments shared with a room.</p>
+				<div class="poetry-hero__languages"><span>मराठी</span><span>हिन्दी</span><span dir="rtl">اردو</span></div>
+			</div>
+			<figure class="poetry-hero__photo">
+				<img src={route('images/poetry-orange-performance.webp')} alt="Hrishikesh performing poetry on stage" width="1200" height="1200" fetchpriority="high" />
+				<figcaption><span>01 / SPOKEN WORD</span><span>Hrishikesh Camble</span></figcaption>
+			</figure>
+			<a class="poetry-hero__quote" href={route('poetry/samandar/')}>
+				<span>FROM A ONE-LINE POEM</span>
+				<strong lang="hi">मैं फिर कभी समंदर पे नही जाऊंगा</strong>
+				<span>READ “समंदर” ↗</span>
+			</a>
+		</header>
+
+		<section class="poetry-archive" aria-labelledby="poetry-archive-title">
+			<div class="poetry-section-heading">
+				<div><p class="poetry-kicker">WRITTEN WORK · 01</p><h2 id="poetry-archive-title">The notebook.</h2></div>
+				<p>{poems.length} poems · original scripts and line breaks</p>
+			</div>
+			<div class="poetry-card-grid">
+				{poems.map((poem, index) => (
+					<a class:list={['poetry-card', 'poetry-card--' + ((index % 8) + 1)]} href={route('poetry/' + poem.id + '/')}>
+						<div class="poetry-card__top">
+							<span>{languageName(poem.data.language)}</span>
+							<time datetime={poem.data.date.toISOString()}>{poem.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</time>
 						</div>
-						<h3>{video.title}</h3>
-						<p>{video.note}</p>
-						<a href={'https://youtu.be/' + video.id} target="_blank" rel="noreferrer">Open on YouTube ↗</a>
-					</article>
+						<h3 lang={poem.data.language}>{poem.data.title}</h3>
+						<p class="poetry-card__excerpt" lang={poem.data.language} dir={poem.data.script === 'Arabic' ? 'rtl' : 'ltr'}>{preview(poem.body)}</p>
+						<span class="poetry-card__read">OPEN POEM <b aria-hidden="true">↗</b></span>
+					</a>
 				))}
 			</div>
-			<hr />
-			<p class="eyebrow">From the events</p>
-			<h2 class="book-prose__heading">A few moments.</h2>
-			<div class="photo-grid">
-				{photographs.map((photo) => (
-					<figure class="photo-card">
-						<img src={base + photo.file} alt={photo.alt} loading="lazy" />
+			<p class="poetry-archive__note">A notebook date is not a publication date. These are the dates attached to the original notes.</p>
+		</section>
+
+		<section class="poetry-performances" aria-labelledby="performance-title">
+			<div class="poetry-section-heading poetry-section-heading--light">
+				<div><p class="poetry-kicker">SPOKEN WORK · 02</p><h2 id="performance-title">On the microphone.</h2></div>
+				<p>Three performances, preserved on video.</p>
+			</div>
+			<div class="performance-grid">
+				{videos.map((video, index) => (
+					<a class="performance-card" href={'https://youtu.be/' + video.id} target="_blank" rel="noreferrer" aria-label={'Watch ' + video.title + ' on YouTube'}>
+						<div class="performance-card__image">
+							<img src={'https://img.youtube.com/vi/' + video.id + '/hqdefault.jpg'} alt={'Video thumbnail for ' + video.title} loading="lazy" />
+							<span class="performance-card__play" aria-hidden="true">▶</span>
+						</div>
+						<div class="performance-card__meta">
+							<span>0{index + 1} · {video.host}</span>
+							<h3>{video.title}</h3>
+							<p>{video.note}</p>
+							<b>WATCH ON YOUTUBE ↗</b>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+
+		<section class="poetry-gallery" aria-labelledby="poetry-gallery-title">
+			<div class="poetry-section-heading">
+				<div><p class="poetry-kicker">A FEW MOMENTS · 03</p><h2 id="poetry-gallery-title">The rooms and the people.</h2></div>
+				<p>Readings, conversations and life around them.</p>
+			</div>
+			<div class="poetry-photo-grid">
+				{photographs.map((photo, index) => (
+					<figure class:list={['poetry-photo', 'poetry-photo--' + ((index % 5) + 1)]}>
+						<img src={route(photo.file)} alt={photo.alt} loading="lazy" />
 						<figcaption>{photo.caption}</figcaption>
 					</figure>
 				))}
 			</div>
-		</div>
-	</BookSpread>
+		</section>
+	</div>
 </Layout>
