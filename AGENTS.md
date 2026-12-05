@@ -119,3 +119,11 @@ Do not claim these commands were run unless an execution environment actually ra
 ## Change log
 
 Append a dated entry after each meaningful implementation. Include files touched, design/technical decisions, tests performed and known limitations.
+
+### 2026-12-05 — Establish durable project handbook
+
+- Updated `AGENTS.md` with repository identity, Astro architecture, established commands, design direction, Devanagari poetry requirements, UI/UX review checklist, and GitHub change workflow.
+- Confirmed the repository is `hrishis0218/hrishikesh-website`, default branch `main`, and GitHub Pages deployment is configured.
+- No application source files were changed.
+- GitHub Actions workflow was triggered by the documentation commit; its status was still in progress at the time of the check.
+- No local production build or visual browser test was performed during this documentation-only change.
